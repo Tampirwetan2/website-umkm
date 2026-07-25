@@ -1,0 +1,502 @@
+---
+// src/pages/pothil-bu-darni.astro - Detail Pothil Berkah Bu Darni
+---
+
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pothil Berkah Bu Darni - Tampirwetan 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root { 
+        --color-bg:#120E1A; 
+        --color-ink:#F5F0FA; 
+        --color-muted:#B3A3C7; 
+        --color-violet:#8B5CF6; 
+        --color-magenta:#FF4F9A; 
+        --color-amber:#FFC93C; 
+        --color-teal:#2DD4BF; 
+        --color-orange:#FF7849; 
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { 
+        font-family:'Plus Jakarta Sans', sans-serif; 
+        margin:0; padding:0; color:var(--color-ink);
+        background: radial-gradient(circle at 12% 18%, rgba(255,79,154,0.30), transparent 45%), 
+                    radial-gradient(circle at 88% 12%, rgba(255,201,60,0.25), transparent 45%), 
+                    radial-gradient(circle at 78% 78%, rgba(45,212,191,0.25), transparent 48%), 
+                    radial-gradient(circle at 18% 85%, rgba(139,92,246,0.30), transparent 48%), 
+                    var(--color-bg);
+        background-attachment: fixed; 
+        min-height: 100vh;
+      }
+      .container { max-width: 1000px; margin: 0 auto; padding: 140px 20px 70px 20px; }
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+      .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+      /* NAVIGASI & DROPDOWN */
+      .navbar { position: fixed; top:0; left:0; right:0; z-index:200; padding:22px 0; background:transparent; transition: background .3s ease, padding .3s ease, box-shadow .3s ease; }
+      .navbar.scrolled { background: rgba(18,14,26,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding:12px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+      .nav-container { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:0 20px; }
+      .nav-brand { font-family:'Unbounded', sans-serif; font-size:1.05rem; font-weight:700; color:#fff; text-decoration:none; }
+      .nav-links { display:flex; gap:28px; list-style:none; margin:0; padding:0; align-items:center; }
+      .nav-item { position: relative; display: flex; align-items: center; padding: 14px 0; }
+      .nav-item > a { font-family:'Plus Jakarta Sans', sans-serif; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:#fff; text-decoration:none; }
+      .nav-item > a:hover { color: var(--color-amber) !important; }
+      .dropdown-toggle { background: none; border: none; cursor: pointer; padding: 4px 4px 4px 8px; color: rgba(255,255,255,0.75); font-size: 0.65rem; display: inline-flex; align-items: center; transition: color 0.2s ease, transform 0.15s ease; }
+      .dropdown-toggle:hover { color: var(--color-amber); }
+      .dropdown-toggle i { transition: transform 0.25s ease; }
+      .nav-item.open .dropdown-toggle i { transform: rotate(180deg); }
+      .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: #1C1626; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.55); padding: 8px; min-width: 210px; list-style: none; margin: 0; border-radius: 14px; opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.2s ease; }
+      .nav-item.open .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+      @media (hover: hover) and (pointer: fine) { .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); } }
+      .dropdown-menu a { display: block; padding: 10px 18px; font-weight: 600; font-size: 0.85rem; color: var(--color-muted); text-decoration: none; text-align: center; border-radius: 8px; }
+      .dropdown-menu a:hover { background: rgba(255,255,255,0.06); color: var(--color-magenta) !important; }
+
+      /* TOMBOL KEMBALI */
+      .back-link { 
+        display:inline-flex; align-items:center; gap:8px; 
+        color:var(--color-amber); text-decoration:none; 
+        font-size:0.88rem; font-weight:700; margin-bottom:28px; 
+        padding: 10px 20px; background: rgba(28, 22, 38, 0.6); 
+        border: 1px solid rgba(255, 201, 60, 0.3); border-radius: 999px; 
+        backdrop-filter: blur(12px); transition: all 0.25s ease; 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+      }
+      .back-link:hover { 
+        background: var(--color-amber); color: #120E1A; 
+        transform: translateX(-5px); box-shadow: 0 0 20px rgba(255, 201, 60, 0.4); 
+      }
+      
+      /* CARD DETAIL */
+      .detail-card { 
+        background: rgba(28,22,38,0.72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); 
+        border-radius:24px; padding:46px; border:1px solid rgba(255,255,255,0.08); 
+        box-shadow: 0 24px 50px rgba(0,0,0,0.5); cursor: pointer; user-select: none; 
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; 
+      }
+      .detail-card:hover { 
+        border-color: rgba(255, 201, 60, 0.4); 
+        box-shadow: 0 28px 60px rgba(0,0,0,0.6), 0 0 30px rgba(255, 201, 60, 0.2); 
+      }
+
+      .detail-header { border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:24px; margin-bottom:30px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+      .detail-header-text h1 { font-family:'Unbounded', sans-serif; font-weight:800; font-size:2rem; margin:0 0 8px 0; background: linear-gradient(90deg, #FFFFFF, var(--color-amber)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      .detail-header-text em { font-style:normal; font-size:0.9rem; color:var(--color-amber); font-weight:600; }
+      
+      .badge-halal { display:inline-flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:700; color:var(--color-teal); background: rgba(45,212,191,0.12); border:1px solid rgba(45,212,191,0.3); padding:5px 12px; border-radius:999px; margin-top:10px; }
+
+      /* LOGO PROFIL FULL */
+      .detail-logo { 
+        width: 100px; 
+        height: 100px; 
+        border-radius: 50%; 
+        background: #ffffff; 
+        border: 2px solid rgba(255,201,60,0.5); 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        flex-shrink: 0; 
+        overflow: hidden;
+        padding: 0;
+        box-shadow: 0 0 20px rgba(255,201,60,0.3);
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .detail-card:hover .detail-logo { transform: scale(1.08) rotate(-5deg); }
+      .detail-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* TATA LETAK UTAMA */
+      .detail-body { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
+      .detail-body h4 { font-family:'Unbounded', sans-serif; font-weight:700; font-size:1.1rem; margin:0 0 14px 0; color:var(--color-ink); }
+      .detail-body > div:first-child > p { font-size:0.95rem; line-height:1.8; color:var(--color-muted); text-align:justify; margin-bottom:25px; }
+      
+      .detail-info-list { list-style:none; padding:0; margin:0 0 25px 0; font-size:0.92rem; }
+      .detail-info-list li { margin-bottom:16px; display:flex; align-items:flex-start; gap:12px; color:var(--color-muted); }
+      .detail-info-list i { width:18px; margin-top:3px; text-align:center; }
+      .detail-info-list strong { color:var(--color-ink); }
+      
+      .ic-amber{color:var(--color-amber);} .ic-teal{color:var(--color-teal);} .ic-green{color:#25D366;} .ic-orange{color:var(--color-orange);}
+      
+      .btn-pill { display:inline-flex; align-items:center; gap:8px; padding:13px 26px; border-radius:999px; background: linear-gradient(90deg, #25D366, #128C7E); color:#fff; font-weight:700; font-size:0.85rem; text-decoration:none; box-shadow: 0 12px 24px rgba(18,140,126,0.35); transition: transform .2s ease, box-shadow .2s ease; }
+      .btn-pill:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(18, 140, 126, 0.45); }
+
+      /* MEDIA GALERI & MAPS */
+      .media-section { display: flex; flex-direction: column; gap: 20px; }
+      
+      .detail-gallery { 
+        display: grid; 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 12px; 
+      }
+      .detail-photo-box { 
+        width: 100%; 
+        height: 140px; 
+        border-radius: 14px; 
+        overflow: hidden; 
+        background: rgba(0,0,0,0.3); 
+        border: 1px solid rgba(255,255,255,0.09); 
+        box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      }
+      .detail-photo-box img { 
+        width: 100%; 
+        height: 100%; 
+        object-fit: cover; 
+        transition: transform 0.3s ease;
+      }
+      .detail-photo-box:hover img {
+        transform: scale(1.05);
+      }
+
+      .map-embed-wrap { 
+        position: relative; 
+        border-radius: 16px; 
+        overflow: hidden; 
+        border: 1px solid rgba(255,255,255,0.09); 
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      }
+      .map-embed-wrap iframe { 
+        width: 100%; 
+        height: 200px; 
+        border: 0; 
+        display: block; 
+      }
+      .map-open-badge { 
+        position: absolute; 
+        bottom: 12px; 
+        right: 12px; 
+        background: rgba(18,14,26,0.88); 
+        backdrop-filter: blur(6px); 
+        color: #fff; 
+        font-size: 0.72rem; 
+        font-weight: 600; 
+        padding: 8px 14px; 
+        border-radius: 999px; 
+        text-decoration: none; 
+        display: flex; 
+        align-items: center; 
+        gap: 6px; 
+        transition: background .2s ease; 
+      }
+      .map-open-badge:hover { background: var(--color-magenta); }
+
+      /* FOOTER */
+      .footer { 
+        background: linear-gradient(160deg, #241534, #3B1030); 
+        padding:60px 0 40px 0; 
+        margin-top:80px; 
+        width: 100%; 
+        box-sizing: border-box; 
+      }
+      .footer-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap:40px; padding:0 20px; }
+      .footer-brand h3 { font-family:'Unbounded', sans-serif; font-size:1.4rem; font-weight:700; color:#fff; margin:0 0 15px 0; }
+      .footer-brand h4 { font-family:'Plus Jakarta Sans', sans-serif; font-size:0.9rem; text-transform:uppercase; color:var(--color-amber); margin:20px 0 10px 0; }
+      .footer-brand p { font-family:'Plus Jakarta Sans', sans-serif; font-size:0.85rem; color: rgba(255,255,255,0.75); line-height:1.6; }
+      .footer-column h4 { font-family:'Plus Jakarta Sans', sans-serif; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; color:var(--color-amber); margin:0 0 20px 0; }
+      .footer-links { list-style:none; padding:0; margin:0; }
+      .footer-links li { margin-bottom:12px; }
+      .footer-links a { font-family:'Plus Jakarta Sans', sans-serif; font-size:0.85rem; color: rgba(255,255,255,0.75); text-decoration:none; transition: color 0.2s ease; }
+      .footer-links a:hover { color: var(--color-amber); }
+      .footer-follow { display:flex; align-items:center; gap:15px; margin-top:25px; }
+      .footer-follow span { font-family:'Plus Jakarta Sans', sans-serif; font-size:0.85rem; font-weight:bold; color:#fff; }
+      .footer-follow-icons { display:flex; gap:15px; }
+      .footer-follow-icons a { color:var(--color-amber); font-size:1.2rem; transition: transform 0.2s ease; }
+      .footer-follow-icons a:hover { transform: scale(1.15); color: #fff; }
+      .footer-bottom { max-width:1100px; margin:40px auto 0 auto; padding:20px 20px 0 20px; border-top:1px solid rgba(255,255,255,0.1); text-align:center; font-family:'Plus Jakarta Sans', sans-serif; font-size:0.75rem; color: rgba(255,255,255,0.45); }
+      
+      /* TOMBOL WA MENGAMBANG */
+      .fab-whatsapp { position:fixed; bottom:24px; right:24px; width:56px; height:56px; border-radius:50%; background: linear-gradient(135deg, #25D366, #128C7E); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem; box-shadow: 0 14px 28px rgba(18,140,126,0.4); z-index:500; text-decoration:none; transition: transform 0.2s ease; }
+      .fab-whatsapp:hover { transform: scale(1.1); }
+
+      /* ANIMASI EFEK POP-BOUNCE & PARTIKEL TERBANG */
+      .pop-bounce {
+        animation: popBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      @keyframes popBounce {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.35) rotate(12deg); }
+        70% { transform: scale(0.9) rotate(-6deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+
+      .theme-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        font-size: 1.5rem;
+        color: var(--color-amber);
+        animation: themeFloat 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+      }
+      @keyframes themeFloat {
+        0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--vx)), calc(-50% + var(--vy))) scale(1.4) rotate(180deg); }
+      }
+
+      @media (max-width:768px) { 
+        .footer-grid { grid-template-columns:1fr; gap:30px; } 
+        .detail-body { grid-template-columns:1fr; } 
+        .detail-card { padding: 28px 20px; }
+        .container { padding: 100px 16px 40px 16px; }
+        .nav-links { gap: 14px; }
+        .nav-item > a { font-size: 0.68rem; letter-spacing: 1px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGASI UTAMA -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="/" class="nav-brand">Tampirwetan II</a>
+        <ul class="nav-links">
+          <li class="nav-item has-dropdown">
+            <a href="/">Beranda</a>
+            <button type="button" class="dropdown-toggle" aria-label="Buka menu Beranda" onclick="toggleDropdown(event, this)"><i class="fas fa-chevron-down"></i></button>
+            <ul class="dropdown-menu">
+              <li><a href="/#sejarah">Asal-Usul & Sejarah</a></li>
+              <li><a href="/#potensi">Potensi Dusun</a></li>
+              <li><a href="/#kebudayaan">Kebudayaan & Tradisi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="/sentra-rasa" style="color: var(--color-amber);">Sentra Rasa</a>
+            <button type="button" class="dropdown-toggle" aria-label="Buka menu Sentra Rasa" onclick="toggleDropdown(event, this)"><i class="fas fa-chevron-down"></i></button>
+            <ul class="dropdown-menu">
+              <li><a href="/sentra-rasa#katalog">Katalog Produk</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="#tentang-dusun">Tentang Kami</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <a href="/sentra-rasa" class="back-link"><i class="fas fa-arrow-left"></i> Kembali ke Sentra Rasa</a>
+
+      <div class="detail-card reveal">
+        <div class="detail-header">
+          <div class="detail-header-text">
+            <h1>Pothil Berkah Bu Darni</h1>
+            <em>Renyah, Gurih & Tradisional Khas Tampirwetan 2</em>
+            <div><span class="badge-halal"><i class="fas fa-certificate"></i> Sertifikat Halal: 3311014582701122</span></div>
+          </div>
+
+          <!-- LOGO POTHIL BERKAH BU DARNI -->
+          <div class="detail-logo">
+            <img src="/logopothilberkah.jpeg" alt="Logo Pothil Berkah Bu Darni" onerror="this.onerror=null; this.src='/pothilberkah2.jpg';" />
+          </div>
+        </div>
+        
+        <div class="detail-body">
+          <!-- KOLOM KIRI: CERITA & INFO PRODUK -->
+          <div>
+            <h4>Kisah & Cerita Usaha</h4>
+            <p>Pothil Berkah Bu Darni merupakan produsen olahan pothil khas Tampirwetan 2 yang diproduksi secara tradisional. Singkong pilihan diolah secara higienis dengan bumbu rempah alami hingga menghasilkan cita rasa gurih dan tekstur renyah warisan leluhur.</p>
+            <ul class="detail-info-list">
+              <li><i class="fas fa-tag ic-amber"></i> <span><strong>Produk:</strong> Camilan Pothil Khas</span></li>
+              <li><i class="fas fa-map-location-dot ic-orange"></i> <span><strong>Alamat:</strong> Tampirwetan 2, Tampirwetan, Kec. Candimulyo, Kabupaten Magelang</span></li>
+              <li><i class="fas fa-phone ic-green"></i> <span><strong>WhatsApp Produsen:</strong> 0857-1392-3017</span></li>
+            </ul>
+            <a href="https://wa.me/6285713923017" target="_blank" rel="noopener" class="btn-pill"><i class="fab fa-whatsapp"></i> Hubungi via WhatsApp</a>
+          </div>
+
+          <!-- KOLOM KANAN: MEDIA GALERI FOTO 2x2 & MAPS EMBED -->
+          <div class="media-section">
+            <div class="detail-gallery">
+              <div class="detail-photo-box">
+                <img src="/pothilberkah1.jpg" alt="Foto Pothil Bu Darni 1" onerror="this.onerror=null; this.src='/pothilberkah2.jpg';" />
+              </div>
+              <div class="detail-photo-box">
+                <img src="/pothilberkah2.jpg" alt="Foto Pothil Bu Darni 2" onerror="this.onerror=null; this.src='/pothilberkah2.jpg';" />
+              </div>
+              <div class="detail-photo-box">
+                <img src="/pothilberkah3.jpg" alt="Foto Pothil Bu Darni 3" onerror="this.onerror=null; this.src='/pothilberkah2.jpg';" />
+              </div>
+              <div class="detail-photo-box">
+                <img src="/pothilberkah4.jpg" alt="Foto Pothil Bu Darni 4" onerror="this.onerror=null; this.src='/pothilberkah2.jpg';" />
+              </div>
+            </div>
+
+            <div class="map-embed-wrap">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.4392268335105!2d110.26682849999999!3d-7.5269776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a890012c1f2af%3A0x238d18908fa738bf!2sPothil%20Berkah%20Bu%20Darni!5e0!3m2!1sen!2sid!4v1784876389391!5m2!1sen!2sid" 
+                loading="lazy" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen>
+              </iframe>
+              <a class="map-open-badge" href="https://maps.app.goo.gl/W2NMmhrH5vueHPDH8" target="_blank" rel="noopener">
+                <i class="fas fa-up-right-from-square"></i> Buka di Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FOOTER LENGKAP -->
+    <footer class="footer" id="tentang-dusun">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Tampirwetan II</h3>
+          <h4>Warta Dusun & Karang Taruna</h4>
+          <p>Dapatkan cerita inspiratif, pembaharuan produk UMKM, dan kabar berkala langsung dari pemuda Karang Taruna Dusun Tampirwetan 2.</p>
+          <div class="footer-follow">
+            <span>Follow Us</span>
+            <div class="footer-follow-icons">
+              <a href="https://www.instagram.com/karangtaruna_tampirwetan2?igsh=MXVveWY3MnZhbGJsdw==" target="_blank" rel="noopener" aria-label="Instagram Karang Taruna"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.tiktok.com/@kt_tampirwetan2?_r=1&_t=ZS-98IQo1biFZE" target="_blank" rel="noopener" aria-label="TikTok Karang Taruna"><i class="fab fa-tiktok"></i></a>
+              <a href="https://wa.me/6285701511074" target="_blank" rel="noopener" aria-label="WhatsApp Contact Person"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Tentang Kami</h4>
+          <ul class="footer-links">
+            <li><a href="/#sejarah">Profil Dusun</a></li>
+            <li><a href="https://wa.me/6285701511074" target="_blank" rel="noopener">Contact Person</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Bantuan Hubungan</h4>
+          <ul class="footer-links">
+            <li><a href="/kebijakan">Kebijakan Warga</a></li>
+            <li><a href="/syarat-ketentuan">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Jelajahi Magelang</h4>
+          <ul class="footer-links">
+            <li><a href="/edu-singkong">Edu Olahan Singkong & Game</a></li>
+            <li><a href="/sentra-rasa">Kedai & Oleh-Oleh</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 KREASI DIGITAL TAMPIRWETAN 2. ALL RIGHTS RESERVED.</div>
+    </footer>
+
+    <!-- TOMBOL WHATSAPP MENGAMBANG (CONTACT PERSON GALANG) -->
+    <a class="fab-whatsapp" href="https://wa.me/6285701511074" target="_blank" rel="noopener" aria-label="Hubungi Contact Person Galang">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPT ENGINE INTERAKTIF -->
+    <script is:inline>
+      /* 1. NAVIGASI DROPDOWN & SCROLL NAVBAR */
+      function toggleDropdown(event, btn) {
+        event.preventDefault(); event.stopPropagation();
+        const item = btn.closest('.nav-item');
+        const alreadyOpen = item.classList.contains('open');
+        document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+        if (!alreadyOpen) item.classList.add('open');
+      }
+      document.addEventListener('click', () => document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open')));
+      
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        window.addEventListener('scroll', () => { 
+          if (window.scrollY > 40) navbar.classList.add('scrolled'); 
+          else navbar.classList.remove('scrolled'); 
+          document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+        }, { passive: true });
+      }
+
+      /* 2. REVEAL OBSERVER */
+      const revealObserver = new IntersectionObserver((entries) => { 
+        entries.forEach((entry) => { 
+          if (entry.isIntersecting) { 
+            entry.target.classList.add('in-view'); 
+            revealObserver.unobserve(entry.target); 
+          } 
+        }); 
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* 3. EFEK TILT 3D KARTU DETAIL */
+      const detailCard = document.querySelector('.detail-card');
+      if (detailCard) {
+        detailCard.addEventListener('mousemove', (e) => {
+          const rect = detailCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -3;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 3;
+          detailCard.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+        detailCard.style.transition = 'transform 0.15s ease';
+        detailCard.addEventListener('mouseleave', () => { detailCard.style.transform = ''; });
+      }
+
+      /* 4. AUDIO WEB AUDIO API & PARTIKEL SAAT DIKLIK */
+      let audioCtx = null;
+
+      function playChimeSound() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1040, audioCtx.currentTime + 0.22);
+
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.22);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.22);
+      }
+
+      if (detailCard) {
+        detailCard.addEventListener('click', function(e) {
+          if (e.target.closest('a') || e.target.closest('iframe')) return;
+
+          const logo = this.querySelector('.detail-logo');
+          const rect = this.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+
+          if (logo) {
+            logo.classList.remove('pop-bounce');
+            void logo.offsetWidth;
+            logo.classList.add('pop-bounce');
+          }
+
+          playChimeSound();
+
+          for (let i = 0; i < 6; i++) {
+            const p = document.createElement('div');
+            p.className = 'theme-particle';
+            p.innerHTML = `<i class="fas fa-sparkles"></i>`;
+            
+            const vx = (Math.random() - 0.5) * 160;
+            const vy = -80 - Math.random() * 80;
+            
+            p.style.setProperty('--vx', `${vx}px`);
+            p.style.setProperty('--vy', `${vy}px`);
+            p.style.left = `${centerX}px`;
+            p.style.top = `${centerY}px`;
+
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 900);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

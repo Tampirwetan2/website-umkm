@@ -1,0 +1,165 @@
+---
+// src/pages/tur-edukasi.astro - Tur Edukasi Produk Olahan Khas Tampirwetan II
+---
+
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Tur Edukasi & Experience - Tampirwetan 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root { --color-bg:#120E1A; --color-ink:#F5F0FA; --color-muted:#B3A3C7; --color-violet:#8B5CF6; --color-magenta:#FF4F9A; --color-amber:#FFC93C; --color-teal:#2DD4BF; --color-orange:#FF7849; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { font-family:'Plus Jakarta Sans', sans-serif; margin:0; padding:0; color:var(--color-ink);
+        background: radial-gradient(circle at 12% 18%, rgba(255,79,154,0.30), transparent 45%), radial-gradient(circle at 88% 12%, rgba(255,201,60,0.25), transparent 45%), radial-gradient(circle at 78% 78%, rgba(45,212,191,0.25), transparent 48%), radial-gradient(circle at 18% 85%, rgba(139,92,246,0.30), transparent 48%), var(--color-bg);
+        background-attachment: fixed; }
+      
+      .container { max-width: 1050px; margin: 0 auto; padding: 140px 20px 70px 20px; }
+      .back-link { display:inline-flex; align-items:center; gap:8px; color:var(--color-muted); text-decoration:none; font-size:0.85rem; font-weight:600; margin-bottom:24px; transition: color .2s ease; }
+      .back-link:hover { color: var(--color-amber); }
+      
+      .hero-card { background: rgba(28,22,38,0.75); backdrop-filter: blur(20px); border-radius:24px; padding:40px; border:1px solid rgba(255,255,255,0.08); box-shadow: 0 24px 50px rgba(0,0,0,0.5); margin-bottom: 40px; }
+      .hero-card h1 { font-family:'Unbounded', sans-serif; font-weight:800; font-size:2.2rem; margin:0 0 12px 0; background: linear-gradient(90deg, #FFFFFF, var(--color-amber)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      .hero-card p { font-size:1rem; line-height:1.8; color:var(--color-muted); margin:0; }
+
+      /* STEPS JOURNEY (ALA COKELAT MONGGO) */
+      .section-title { font-family:'Unbounded', sans-serif; font-size:1.4rem; color:#fff; margin-bottom:25px; display:flex; align-items:center; gap:10px; }
+      .section-title i { color:var(--color-amber); }
+      
+      .journey-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 50px; }
+      .journey-step { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 22px 18px; position: relative; }
+      .step-number { width: 36px; height: 36px; border-radius: 50%; background: var(--color-amber); color: #120E1A; font-family:'Unbounded', sans-serif; font-weight:800; font-size:0.9rem; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+      .journey-step h4 { font-family:'Unbounded', sans-serif; font-size: 0.95rem; color:#fff; margin:0 0 8px 0; }
+      .journey-step p { font-size: 0.82rem; color: var(--color-muted); line-height: 1.6; margin:0; }
+
+      /* PAKET TUR EDUKASI OLAHAN */
+      .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 50px; }
+      .pkg-card { background: rgba(28,22,38,0.85); border: 1px solid rgba(255,255,255,0.09); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s ease, border-color 0.3s ease; }
+      .pkg-card:hover { transform: translateY(-5px); border-color: var(--color-amber); }
+      .pkg-card.featured { border-color: var(--color-amber); background: linear-gradient(180deg, rgba(255,201,60,0.1) 0%, rgba(28,22,38,0.9) 100%); }
+      
+      .pkg-badge { align-self: flex-start; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--color-amber); border: 1px solid rgba(255,201,60,0.3); margin-bottom: 14px; }
+      .pkg-card h3 { font-family:'Unbounded', sans-serif; font-size: 1.2rem; color:#fff; margin:0 0 10px 0; }
+      .pkg-desc { font-size: 0.85rem; color: var(--color-muted); line-height: 1.6; margin-bottom: 20px; }
+      .pkg-list { list-style: none; padding:0; margin:0 0 25px 0; }
+      .pkg-list li { font-size: 0.85rem; color: var(--color-ink); margin-bottom: 10px; display:flex; align-items:flex-start; gap:8px; }
+      .pkg-list i { color: var(--color-teal); margin-top:3px; }
+
+      .btn-reserve { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:999px; background: linear-gradient(90deg, #25D366, #128C7E); color:#fff; font-weight:700; font-size:0.83rem; text-decoration:none; box-shadow: 0 10px 20px rgba(18,140,126,0.3); transition: transform .2s ease; }
+      .btn-reserve:hover { transform: scale(1.03); }
+
+      /* HIGHLIGHT CARA KUNJUNGAN */
+      .info-box { background: rgba(255,201,60,0.05); border: 1px solid rgba(255,201,60,0.2); border-radius: 20px; padding: 30px; text-align: center; }
+      .info-box h3 { font-family:'Unbounded', sans-serif; color: #fff; margin:0 0 10px 0; font-size:1.2rem; }
+      .info-box p { font-size:0.9rem; color:var(--color-muted); max-width: 650px; margin:0 auto 20px auto; line-height:1.7; }
+
+      @media(max-width:900px){ .journey-grid { grid-template-columns: repeat(2, 1fr); } .packages-grid { grid-template-columns: 1fr; } }
+      @media(max-width:600px){ .journey-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+
+      <!-- HERO HEADLINE -->
+      <div class="hero-card">
+        <h1>Tur Edukasi & Workshop Produk Olahan</h1>
+        <p>Rasakan pengalaman autentik mempelajari alur pembuatan olahan kuliner dan kerajinan khas Dusun Tampirwetan II dari bahan mentah alami hingga menjadi produk siap saji.</p>
+      </div>
+
+      <!-- LANGKAH-LANGKAH PENGALAMAN (Cokelat Monggo Style) -->
+      <h2 class="section-title"><i class="fas fa-route"></i> Alur Pengalaman Tur Edukasi</h2>
+      <div class="journey-grid">
+        <div class="journey-step">
+          <div class="step-number">1</div>
+          <h4>Kunjungan Kebun</h4>
+          <p>Mengenal tanaman singkong unggulan & penderesan nira kelapa langsung di lahan warga.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-number">2</div>
+          <h4>Workshop Olahan</h4>
+          <p>Praktek langsung memproses bahan baku bersama para pengrajin lokal dusun.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-number">3</div>
+          <h4>Sesi Icip-Icip</h4>
+          <p>Menikmati sajian hangat hasil olahan segar langsung dari dapur produksi.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-number">4</div>
+          <h4>Oleh-Oleh Khas</h4>
+          <p>Membawa pulang bingkisan paket olahan khas Tampirwetan II yang dibuat sendiri.</p>
+        </div>
+      </div>
+
+      <!-- PILIHAN PAKET TUR EDUKASI PRODUK OLAHAN -->
+      <h2 class="section-title"><i class="fas fa-boxes-packing"></i> Pilihan Paket Edukasi Olahan</h2>
+      <div class="packages-grid">
+        
+        <!-- PAKET 1: OLAHAN POTHIL SINGKONG -->
+        <div class="pkg-card featured">
+          <div>
+            <span class="pkg-badge">Favorit Rombongan</span>
+            <h3>Edukasi Pothil Singkong</h3>
+            <p class="pkg-desc">Mempelajari rahasia renyah dan gurihnya Pothil khas warisan leluhur Tampirwetan II.</p>
+            <ul class="pkg-list">
+              <li><i class="fas fa-check-circle"></i> Panen & Pemilihan Singkong Bagus</li>
+              <li><i class="fas fa-check-circle"></i> Praktek Menggiling & Membentuk Pothil</li>
+              <li><i class="fas fa-check-circle"></i> Teknik Penggorengan & Penaburan Bumbu</li>
+              <li><i class="fas fa-check-circle"></i> Paket Pothil Siap Bawa Pulang</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/6281327537973?text=Halo,%20saya%20ingin%20reservasi%20Paket%20Edukasi%20Pothil%20Singkong" target="_blank" class="btn-reserve"><i class="fab fa-whatsapp"></i> Reservasi Paket Pothil</a>
+        </div>
+
+        <!-- PAKET 2: OLAHAN GULA JAWA TRADISIONAL -->
+        <div class="pkg-card">
+          <div>
+            <span class="pkg-badge">Kuliner Tradisional</span>
+            <h3>Edukasi Gula Jawa Alami</h3>
+            <p class="pkg-desc">Melihat dan belajar pembuatan Gula Jawa murni tanpa bahan kimia dari nira pilihan.</p>
+            <ul class="pkg-list">
+              <li><i class="fas fa-check-circle"></i> Edukasi Penderesan Nira Kelapa</li>
+              <li><i class="fas fa-check-circle"></i> Proses Pemasakan Nira di Tungku Kayu</li>
+              <li><i class="fas fa-check-circle"></i> Praktek Mencetak Gula Jawa Batang/Batok</li>
+              <li><i class="fas fa-check-circle"></i> Cicip Nira Hangat & Gula Cetak Sendiri</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/6281327537973?text=Halo,%20saya%20ingin%20reservasi%20Paket%20Edukasi%20Gula%20Jawa" target="_blank" class="btn-reserve"><i class="fab fa-whatsapp"></i> Reservasi Paket Gula Jawa</a>
+        </div>
+
+        <!-- PAKET 3: KERAJINAN MEBEL & TANAMAN HIAS -->
+        <div class="pkg-card">
+          <div>
+            <span class="pkg-badge">Kreatif & Agro</span>
+            <h3>Kayu Mebel & Flora Hias</h3>
+            <p class="pkg-desc">Tur gabungan kerajinan mebel kayu pilihan dan seni pembudidayaan tanaman hias.</p>
+            <ul class="pkg-list">
+              <li><i class="fas fa-check-circle"></i> Belajar Seleksi Musim Pemotongan Kayu</li>
+              <li><i class="fas fa-check-circle"></i> Pengenalan Perawatan Mebel Tahan Rayap</li>
+              <li><i class="fas fa-check-circle"></i> Workshop Merawat Aglonema & Plant Hias</li>
+              <li><i class="fas fa-check-circle"></i> Souvenir Tanaman Hias Mini</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/6281327537973?text=Halo,%20saya%20ingin%20reservasi%20Paket%20Edukasi%20Mebel%20dan%20Tanaman" target="_blank" class="btn-reserve"><i class="fab fa-whatsapp"></i> Reservasi Paket Flora & Mebel</a>
+        </div>
+
+      </div>
+
+      <!-- LOKASI & CARA RESERVASI -->
+      <div class="info-box">
+        <h3><i class="fas fa-calendar-check" style="color:var(--color-amber); margin-right:8px;"></i> Tata Cara Kunjungan Rombongan</h3>
+        <p>Guna memberikan pelayanan terbaik dan kesiapan bahan workshop segar, kunjungan tur edukasi rombongan (Sekolah, Komunitas, / Instansi) diimbau untuk melakukan pendaftaran minimal **H-3 sebelum hari kunjungan**.</p>
+        <a href="https://wa.me/6281327537973?text=Halo%20Perangkat%20Dusun,%20saya%20ingin%20konsultasi%20jadwal%20Tur%20Edukasi" target="_blank" class="btn-reserve" style="font-size:0.9rem; padding:14px 28px;">
+          <i class="fab fa-whatsapp"></i> Hubungi Sekretariat Dusun (+62 813-2753-7973)
+        </a>
+      </div>
+
+    </div>
+  </body>
+</html>

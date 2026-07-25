@@ -1,0 +1,809 @@
+---
+// src/pages/edu-singkong.astro - Edukasi Potensi Olahan Singkong & 5 Mini Games Interaktif
+---
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edukasi Olahan Singkong & Games - Tampirwetan 2</title>
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+      :root {
+        --bg-main: #120E1A;
+        --card-bg: rgba(28, 22, 38, 0.85);
+        --accent-yellow: #FFC93C;
+        --accent-teal: #2DD4BF;
+        --accent-purple: #A855F7;
+        --accent-magenta: #FF4F9A;
+        --text-bright: #F5F0FA;
+        --text-muted: #B3A3C7;
+        
+        --font-heading: 'Unbounded', sans-serif;
+        --font-body: 'Plus Jakarta Sans', sans-serif;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body { 
+        font-family: var(--font-body); 
+        background: var(--bg-main); 
+        color: var(--text-bright); 
+        min-height: 100vh;
+        padding: 40px 20px 80px 20px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Background Orbs */
+      .bg-orb {
+        position: fixed; border-radius: 50%; filter: blur(100px);
+        z-index: 0; pointer-events: none; opacity: 0.3;
+        animation: floatOrb 10s infinite alternate ease-in-out;
+      }
+      .bg-orb-1 { width: 350px; height: 350px; background: var(--accent-purple); top: -50px; left: -50px; }
+      .bg-orb-2 { width: 300px; height: 300px; background: var(--accent-teal); bottom: -50px; right: -50px; animation-delay: -5s; }
+
+      @keyframes floatOrb {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(40px, 50px) scale(1.15); }
+      }
+
+      .container {
+        position: relative; z-index: 1; max-width: 900px; margin: 0 auto;
+        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .back-btn { 
+        color: var(--accent-yellow); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+        display: inline-flex; align-items: center; gap: 8px; margin-bottom: 25px; transition: all 0.3s ease; cursor: pointer;
+      }
+      .back-btn:hover { text-decoration: underline; transform: translateX(-4px); }
+
+      .hero-title {
+        font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.4rem);
+        color: var(--accent-yellow); line-height: 1.3; margin-bottom: 12px;
+      }
+      .hero-sub { color: var(--text-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 40px; }
+
+      .section-title { 
+        font-family: var(--font-heading); font-size: 1.25rem; color: #FFF; 
+        margin: 45px 0 20px 0; border-left: 4px solid var(--accent-yellow); padding-left: 14px; 
+      }
+
+      /* Grid Cards Kreasi Singkong */
+      .kreasi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+      .kreasi-card { 
+        background: var(--card-bg); backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 24px; transition: all 0.3s ease; cursor: pointer;
+      }
+      .kreasi-card:hover { 
+        transform: translateY(-5px); border-color: var(--accent-yellow); 
+        background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      }
+      .kreasi-card i { font-size: 2rem; color: var(--accent-yellow); margin-bottom: 14px; }
+      .kreasi-card h3 { font-family: var(--font-heading); font-size: 1rem; margin-bottom: 8px; color: #FFF; }
+      .kreasi-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+      /* BINDER TAHAPAN PROSES */
+      .steps-wrap { 
+        background: var(--card-bg); backdrop-filter: blur(12px);
+        border-radius: 22px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.08); 
+      }
+      .step-item { display: flex; gap: 20px; margin-bottom: 24px; align-items: flex-start; }
+      .step-item:last-child { margin-bottom: 0; }
+      .step-num { 
+        width: 42px; height: 42px; border-radius: 50%; 
+        background: linear-gradient(135deg, var(--accent-yellow), #FF7849); 
+        color: #120E1A; font-family: var(--font-heading); font-weight: 800; 
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0; 
+      }
+      .step-content h4 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 6px; color: #FFF; }
+      .step-content p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; }
+
+      /* AREA FOTO INTERAKTIF */
+      .tab-nav { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+      .tab-btn { 
+        background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); 
+        color: var(--text-bright); padding: 10px 20px; border-radius: 30px; cursor: pointer; 
+        font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; transition: all 0.3s ease; 
+      }
+      .tab-btn.active, .tab-btn:hover { 
+        background: var(--accent-yellow); color: #120E1A; box-shadow: 0 0 15px rgba(255, 201, 60, 0.3);
+      }
+
+      .custom-photo-box {
+        position: relative; border-radius: 20px; overflow: hidden; height: 350px; 
+        background: rgba(18, 14, 26, 0.9); border: 2px dashed rgba(255, 201, 60, 0.4); 
+        display: flex; align-items: center; justify-content: center;
+      }
+      
+      .custom-photo-box img { 
+        width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s ease;
+      }
+
+      .photo-placeholder-overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: rgba(18, 14, 26, 0.85); color: var(--accent-yellow); gap: 12px; z-index: 1;
+      }
+      .photo-placeholder-overlay i { font-size: 3rem; }
+      .photo-placeholder-overlay p { font-size: 0.9rem; color: var(--text-muted); text-align: center; max-width: 80%; }
+
+      .img-caption { 
+        position: absolute; bottom: 0; left: 0; right: 0; 
+        background: linear-gradient(to top, rgba(12, 8, 20, 0.95), transparent); 
+        padding: 25px 20px 20px 20px; color: var(--text-bright); font-size: 0.92rem; z-index: 2;
+      }
+
+      /* GAME SECTION CONTAINER */
+      .games-section {
+        background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px; padding: 30px; margin-top: 50px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .game-selector { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+
+      .game-tab-btn {
+        flex: 1; min-width: 140px; background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-muted);
+        padding: 10px 14px; border-radius: 12px; cursor: pointer;
+        font-family: var(--font-body); font-weight: 700; font-size: 0.8rem;
+        display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.3s ease;
+      }
+
+      .game-tab-btn.active {
+        background: linear-gradient(135deg, var(--accent-purple), #7C3AED);
+        color: #FFF; border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 5px 20px rgba(168, 85, 247, 0.4);
+      }
+
+      .game-panel { display: none; animation: fadeIn 0.4s ease; }
+      .game-panel.active { display: block; }
+
+      .game-card-box {
+        background: rgba(18, 14, 26, 0.6); border: 2px dashed rgba(255, 201, 60, 0.3);
+        border-radius: 18px; padding: 25px; text-align: center;
+      }
+
+      .game-card-box h3 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--accent-yellow); margin-bottom: 10px; }
+      .game-card-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
+
+      /* SPIN WHEEL */
+      .wheel-wrapper { position: relative; width: 260px; height: 260px; margin: 0 auto 20px auto; }
+      #wheelCanvas { width: 100%; height: 100%; }
+      .wheel-pointer {
+        position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+        width: 0; height: 0;
+        border-left: 12px solid transparent; border-right: 12px solid transparent;
+        border-top: 22px solid var(--accent-yellow);
+        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); z-index: 10;
+      }
+
+      .spin-btn {
+        background: linear-gradient(135deg, var(--accent-yellow), #F59E0B);
+        color: #120E1A; font-family: var(--font-heading); font-weight: 800; font-size: 0.9rem;
+        padding: 12px 28px; border-radius: 30px; border: none; cursor: pointer;
+        box-shadow: 0 6px 20px rgba(255, 201, 60, 0.4); transition: all 0.3s ease;
+      }
+      .spin-btn:hover { transform: scale(1.05); }
+
+      .spin-result-box {
+        margin-top: 20px; background: rgba(45, 212, 191, 0.1); border: 1px solid var(--accent-teal);
+        border-radius: 16px; padding: 20px; text-align: left; display: none; animation: fadeIn 0.4s ease;
+      }
+      .spin-result-box h4 { color: var(--accent-teal); font-family: var(--font-heading); margin-bottom: 8px; font-size: 1rem; }
+      .spin-result-box p { color: var(--text-bright); font-size: 0.9rem; margin-bottom: 0; line-height: 1.6; }
+
+      /* COMMON BUTTONS FOR OTHER GAMES */
+      .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+      .game-action-btn {
+        background: rgba(28, 22, 38, 0.9); border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #FFF; padding: 12px; border-radius: 12px; font-family: var(--font-body);
+        font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.25s ease;
+      }
+      .game-action-btn:hover { background: var(--accent-teal); color: #120E1A; transform: translateY(-2px); }
+
+      .tf-container { display: flex; justify-content: center; gap: 20px; }
+      .btn-true { background: rgba(45, 212, 191, 0.2); border: 2px solid var(--accent-teal); color: var(--accent-teal); font-size: 1.1rem; width: 140px; }
+      .btn-false { background: rgba(255, 79, 154, 0.2); border: 2px solid var(--accent-magenta); color: var(--accent-magenta); font-size: 1.1rem; width: 140px; }
+
+      /* GAME 5: MEMORY CARD */
+      .cards-grid { 
+        display: grid; 
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 14px; 
+        max-width: 520px; 
+        margin: 0 auto; 
+      }
+      
+      .memory-card {
+        height: 100px; 
+        background: rgba(255, 255, 255, 0.08); 
+        border-radius: 16px; 
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        font-size: 2.2rem; 
+        cursor: pointer; 
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      }
+
+      .memory-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent-yellow);
+        background: rgba(255, 201, 60, 0.1);
+      }
+
+      .memory-card.flipped { 
+        background: linear-gradient(135deg, var(--accent-purple), #7C3AED); 
+        color: #fff; 
+        transform: rotateY(180deg); 
+        box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+      }
+
+      /* GAME 3: SIMULATOR LABA */
+      .sim-data-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 20px;
+        text-align: left;
+        display: inline-block;
+        max-width: 380px;
+        width: 100%;
+      }
+      .sim-data-box p {
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+        color: var(--text-bright);
+      }
+      .sim-hint {
+        color: var(--accent-yellow) !important;
+        font-size: 0.8rem !important;
+        font-weight: 600;
+        margin-top: 10px;
+        border-top: 1px dashed rgba(255,255,255,0.15);
+        padding-top: 8px;
+      }
+
+      .calc-input-group { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; }
+      .calc-input {
+        background: rgba(0, 0, 0, 0.5); border: 2px solid var(--accent-teal);
+        color: var(--accent-yellow); font-family: var(--font-heading); font-size: 1.2rem;
+        padding: 10px 16px; border-radius: 12px; width: 160px; text-align: center;
+      }
+
+      .game-result { margin-top: 18px; font-weight: 700; font-size: 0.95rem; line-height: 1.6; }
+
+      /* CONFETTI ANIMATION CONTAINER */
+      .confetti-container {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 99;
+      }
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 14px;
+        opacity: 0.9;
+        animation: fallConfetti 1.5s ease-out forwards;
+      }
+      @keyframes fallConfetti {
+        0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
+      }
+
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+      @media (max-width: 600px) {
+        body { padding: 25px 15px; }
+        .cards-grid { 
+          grid-template-columns: repeat(2, 1fr); 
+          gap: 12px; 
+          max-width: 300px;
+        }
+        .memory-card { height: 90px; font-size: 2rem; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Background Orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <div class="container">
+      <a href="/" class="back-btn sound-click"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+      
+      <h1 class="hero-title">Potensi & Kreasi Olahan Singkong</h1>
+      <p class="hero-sub">Dusun Tampirwetan 2 merupakan salah satu pusat komoditas singkong di Candimulyo. Melalui tangan kreatif warga dan UMKM lokal, bahan baku singkong diolah menjadi aneka camilan gurih hingga bahan pangan berkualitas.</p>
+
+      <!-- KREASI OLAHAN SINGKONG -->
+      <h2 class="section-title">Hasil Olahan Singkong Utama</h2>
+      <div class="kreasi-grid">
+        <div class="kreasi-card sound-hover">
+          <i class="fas fa-cookie-bite"></i>
+          <h3>Pothil Tradisional</h3>
+          <p>Camilan khas berbentuk cincin renyah dengan rasa gurih rempah alami (ketumbar, bawang, dan pati singkong fermentasi).</p>
+        </div>
+        <div class="kreasi-card sound-hover">
+          <i class="fas fa-pepper-hot"></i>
+          <h3>Keripik Manggleng</h3>
+          <p>Potongan singkong rebus yang diiris tipis, dikeringkan, lalu digoreng garing dengan balutan bumbu pedas manis.</p>
+        </div>
+        <div class="kreasi-card sound-hover">
+          <i class="fas fa-mortar-pestle"></i>
+          <h3>Pati & Tapioka</h3>
+          <p>Hasil perasan endapan pati singkong asli sebagai bahan baku aneka kue dan pengental olahan kuliner.</p>
+        </div>
+        <div class="kreasi-card sound-hover">
+          <i class="fas fa-seedling"></i>
+          <h3>GAMPAL (Ampas Singkong)</h3>
+          <p>Sisa proses pemerasan pati yang diolah kembali menjadi pakan ternak berkualitas tinggi bagi peternak lokal.</p>
+        </div>
+      </div>
+
+      <!-- TAHAPAN PROSES PEMBUATAN POTHIL -->
+      <h2 class="section-title">Langkah Pembuatan Pothil Khas Magelang</h2>
+      <div class="steps-wrap">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Pengupasan & Pemarutan Singkong</h4>
+            <p>Singkong tua berkualitas dikupas, dicuci bersih, kemudian diparut dan diperas airnya untuk mengurangi kelembapan.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Fermentasi Alami</h4>
+            <p>Parutan singkong didiamkan selama 2 hingga 3 hari agar mengalami proses fermentasi alami guna menghadirkan aroma dan kerenyahan khas.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Pencampuran Bumbu & Tapioka</h4>
+            <p>Adonan fermentasi dicampur dengan bumbu halus (bawang putih, ketumbar, garam, penyedap) dan sedikit tepung tapioka hingga kalis.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Pencetakan, Pengeringan & Penggorengan</h4>
+            <p>Adonan dicetak menyerupai cincin kecil, dijemur di bawah sinar matahari hingga kering, lalu digoreng garing hingga berwarna kuning keemasan.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GALERI FOTO PROSES PRODUKSI -->
+      <h2 class="section-title">Galeri Foto Proses Produksi</h2>
+      <div class="tab-nav">
+        <button class="tab-btn active sound-click" onclick="changePhoto('/bumburempah.png', 'Proses pemilihan dan haluskan bumbu rempah alami pilihan', this)">1. Bumbu Rempah</button>
+        <button class="tab-btn sound-click" onclick="changePhoto('/pencetakan.jpg', 'Proses pencetakan adonan pati singkong berbentuk cincin Pothil', this)">2. Pencetakan</button>
+        <button class="tab-btn sound-click" onclick="changePhoto('/pothilberkah2.jpg', 'Penggorengan tradisional untuk tekstur renyah tahan lama', this)">3. Penggorengan</button>
+        <button class="tab-btn sound-click" onclick="changePhoto('/pothil.png', 'Produk Pothil garing renyah siap dikemas dan dijual', this)">4. Produk Siap Beli</button>
+      </div>
+
+      <div class="custom-photo-box">
+        <div class="photo-placeholder-overlay" id="placeholder-overlay">
+          <i class="fas fa-image"></i>
+          <p>Tampilkan Foto Proses Produksi<br/><small>(Simpan file fotomu di folder public/)</small></p>
+        </div>
+
+        <img id="active-photo" src="/pothilberkah1.jpg" alt="Foto Proses Singkong" />
+        <div class="img-caption" id="photo-caption">Proses pemilihan dan haluskan bumbu rempah alami pilihan</div>
+      </div>
+
+      <!-- ZONA 5 MINI GAMES UNIK -->
+      <div class="games-section" id="gamesSection">
+        <!-- Confetti container -->
+        <div class="confetti-container" id="confettiContainer"></div>
+
+        <h2 style="font-family: var(--font-heading); font-size: 1.15rem; color: #FFF; margin-bottom: 20px; text-align: center;">
+          <i class="fas fa-gamepad" style="color: var(--accent-teal); margin-right: 8px;"></i> Zona 5 Mini Games Edukasi Tampirwetan 2
+        </h2>
+
+        <!-- Game Switcher Tabs -->
+        <div class="game-selector">
+          <button class="game-tab-btn active sound-click" onclick="switchGame('g1-spin', this)"><i class="fas fa-rotate"></i> 1. Spin Wheel</button>
+          <button class="game-tab-btn sound-click" onclick="switchGame('g2-quiz', this)"><i class="fas fa-bullseye"></i> 2. Kuis Dusun</button>
+          <button class="game-tab-btn sound-click" onclick="switchGame('g3-sim', this)"><i class="fas fa-calculator"></i> 3. Laba UMKM</button>
+          <button class="game-tab-btn sound-click" onclick="switchGame('g4-tf', this)"><i class="fas fa-bolt"></i> 4. Tebak Cepat</button>
+          <button class="game-tab-btn sound-click" onclick="switchGame('g5-memory', this)"><i class="fas fa-cards"></i> 5. Kartu Misteri</button>
+        </div>
+
+        <!-- GAME 1: SPIN THE WHEEL -->
+        <div id="g1-spin" class="game-panel active">
+          <div class="game-card-box">
+            <h3>Game 1: Spin Roda Keberuntungan Warga</h3>
+            <p>Putar roda keberuntungan untuk membuka info fakta unik atau pertanyaan interaktif Tampirwetan 2!</p>
+            <div class="wheel-wrapper">
+              <div class="wheel-pointer"></div>
+              <canvas id="wheelCanvas" width="280" height="280"></canvas>
+            </div>
+            <button class="spin-btn sound-click" id="spinBtn" onclick="spinWheel()">PUTAR RODA!</button>
+
+            <!-- KOTAK HASIL SPIN WHEEL -->
+            <div id="spin-result-card" class="spin-result-box">
+              <h4 id="spin-card-title"><i class="fas fa-sparkles"></i> Hasil Spin Kamu!</h4>
+              <p id="spin-card-desc">Klik tombol Putar Roda di atas untuk memulai!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 2: KUIS TAMPIRWETAN -->
+        <div id="g2-quiz" class="game-panel">
+          <div class="game-card-box">
+            <h3>Game 2: Kuis Potensi Dusun Tampirwetan 2</h3>
+            <p>Selain Pothil, potensi industri rumahan unggulan apakah yang ada di Dusun Tampirwetan 2?</p>
+            <div class="quiz-options">
+              <button class="game-action-btn sound-click" onclick="checkQuiz(false)">Tambang Garam Laut</button>
+              <button class="game-action-btn sound-click" onclick="checkQuiz(true)">Mebel & Gula Jawa</button>
+              <button class="game-action-btn sound-click" onclick="checkQuiz(false)">Pabrik Tekstil Sutra</button>
+              <button class="game-action-btn sound-click" onclick="checkQuiz(false)">Kilang Minyak Bumi</button>
+            </div>
+            <div id="quiz-res" class="game-result"></div>
+          </div>
+        </div>
+
+        <!-- GAME 3: SIMULATOR LABA UMKM -->
+        <div id="g3-sim" class="game-panel">
+          <div class="game-card-box">
+            <h3>Game 3: Hitung Keuntungan UMKM Pothil</h3>
+            <p>Bantu pemilik UMKM menghitung **keuntungan bersih** harian mereka!</p>
+            
+            <div class="sim-data-box">
+              <p>📦 <strong>Produksi:</strong> 20 bungkus Pothil / hari</p>
+              <p>🏷️ <strong>Harga Jual:</strong> Rp 8.000 / bungkus</p>
+              <p>🛠️ <strong>Modal Buat:</strong> Rp 5.000 / bungkus</p>
+              <p class="sim-hint">💡 <strong>Rumus:</strong> (Harga Jual - Modal Buat) × Jumlah Bungkus</p>
+            </div>
+
+            <p style="font-weight: 600; color: #FFF; margin-bottom: 12px;">Berapa total keuntungan bersih per hari?</p>
+
+            <div class="calc-input-group">
+              <span style="color: var(--accent-yellow); font-weight: bold; font-size: 1.1rem;">Rp</span>
+              <input type="number" id="calc-ans" class="calc-input" placeholder="Contoh: 60000" />
+            </div>
+
+            <button class="game-action-btn sound-click" style="background: var(--accent-teal); color: #120E1A; font-weight: bold; padding: 12px 30px;" onclick="checkCalc()">Cek Jawaban</button>
+            <div id="calc-res" class="game-result"></div>
+          </div>
+        </div>
+
+        <!-- GAME 4: TEBAK CEPAT (TRUE OR FALSE) -->
+        <div id="g4-tf" class="game-panel">
+          <div class="game-card-box">
+            <h3>Game 4: Tebak Cepat Benar atau Salah!</h3>
+            <p>"Semua transaksi daring produk UMKM di portal ini terhubung langsung ke pemilik tanpa perantara."</p>
+            <div class="tf-container">
+              <button class="game-action-btn btn-true sound-click" onclick="checkTF(true)">BENAR 👍</button>
+              <button class="game-action-btn btn-false sound-click" onclick="checkTF(false)">SALAH 👎</button>
+            </div>
+            <div id="tf-res" class="game-result"></div>
+          </div>
+        </div>
+
+        <!-- GAME 5: KARTU MISTERI (MEMORY GAME) -->
+        <div id="g5-memory" class="game-panel">
+          <div class="game-card-box">
+            <h3>Game 5: Mencocokkan Pasangan Kartu UMKM</h3>
+            <p>Buka dan cocokkan 2 simbol ikon produk yang sama!</p>
+            <div class="cards-grid" id="cardsGrid">
+              <!-- Grid dinamis disuntikkan via JS -->
+            </div>
+            <div id="memory-res" class="game-result"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- JavaScript Engine -->
+    <script is:inline>
+      let audioCtx = null;
+
+      function initAudio() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+
+      function playHoverSound() {
+        initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      }
+
+      function playClickSound() {
+        initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.12);
+      }
+
+      /* Sound "Yeeee" (Cheerful Success Sound) */
+      function playYaySound() {
+        initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        
+        const now = audioCtx.currentTime;
+        // Nada ceria berurutan (C5 -> E5 -> G5 -> C6)
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + (idx * 0.1));
+          
+          gain.gain.setValueAtTime(0.1, now + (idx * 0.1));
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.1) + 0.25);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start(now + (idx * 0.1));
+          osc.stop(now + (idx * 0.1) + 0.25);
+        });
+      }
+
+      /* Trigger Confetti Animasi Kertas Warna-warni */
+      function triggerConfetti() {
+        const container = document.getElementById('confettiContainer');
+        if (!container) return;
+        
+        const colorsList = ['#FFC93C', '#2DD4BF', '#A855F7', '#FF4F9A', '#3B82F6', '#10B981'];
+        
+        for (let i = 0; i < 35; i++) {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.backgroundColor = colorsList[Math.floor(Math.random() * colorsList.length)];
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+          confetti.style.animationDuration = (Math.random() * 0.8 + 1) + 's';
+          confetti.style.animationDelay = (Math.random() * 0.2) + 's';
+          
+          container.appendChild(confetti);
+          
+          setTimeout(() => {
+            confetti.remove();
+          }, 2000);
+        }
+      }
+
+      /* Photo Switcher Logic */
+      function changePhoto(src, caption, btn) {
+        const img = document.getElementById('active-photo');
+        document.getElementById('photo-caption').innerText = caption;
+        img.style.opacity = '0';
+        setTimeout(() => { img.src = src; }, 200);
+
+        document.querySelectorAll('.tab-nav .tab-btn').forEach(b => b.classList.remove('active'));
+        if(btn) btn.classList.add('active');
+      }
+
+      function handlePhotoError() {
+        document.getElementById('placeholder-overlay').style.display = 'flex';
+        document.getElementById('active-photo').style.opacity = '0';
+      }
+
+      function handlePhotoSuccess() {
+        document.getElementById('placeholder-overlay').style.display = 'none';
+        const img = document.getElementById('active-photo');
+        img.style.opacity = '1';
+      }
+
+      /* Game Switcher */
+      function switchGame(gameId, btn) {
+        document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.game-tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(gameId).classList.add('active');
+        btn.classList.add('active');
+
+        if(gameId === 'g5-memory') initMemoryGame();
+      }
+
+      /* SPIN WHEEL */
+      const spinData = [
+        { title: "🍪 Pothil Renyah", desc: "Pothil adalah camilan cincin khas berbahan dasar singkong fermentasi alami dan bumbu rempah tanpa pengawet!" },
+        { title: "🌴 Gula Jawa Asli", desc: "Selain olahan singkong, penderes nira kelapa di Tampirwetan 2 memproduksi Gula Jawa cetak murni dan harum." },
+        { title: "🪑 Sentra Mebel Wood", desc: "Dusun ini memiliki perajin mebel kayu berkualitas tinggi yang melayani pesanan kustom hingga luar kota." },
+        { title: "🎁 Poin Edukasi +100", desc: "Selamat! Kamu berhak mendapat +100 Poin Edukasi warga digital karena aktif mempelajari potensi dusun!" },
+        { title: "🌶️ Keripik Manggleng", desc: "Sajikan singkong rebus iris tipis yang dikeringkan lalu digoreng garing renyah dengan balutan bumbu pedas manis." },
+        { title: "🤝 Karang Taruna", desc: "Seluruh pengolahan portal digital & komunikasi UMKM Tampirwetan 2 dikelola aktif oleh pemuda Karang Taruna." }
+      ];
+
+      const colors = ["#FFC93C", "#2DD4BF", "#A855F7", "#FF4F9A", "#3B82F6", "#10B981"];
+      let startAngle = 0, arc = Math.PI / (spinData.length / 2), spinTimeout = null, spinAngleStart = 10, spinTime = 0, spinTimeTotal = 0;
+
+      function drawWheel() {
+        const canvas = document.getElementById("wheelCanvas");
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0,0,280,280);
+
+        for(let i = 0; i < spinData.length; i++) {
+          const angle = startAngle + i * arc;
+          ctx.fillStyle = colors[i];
+          ctx.beginPath();
+          ctx.arc(140, 140, 125, angle, angle + arc, false);
+          ctx.arc(140, 140, 30, angle + arc, angle, true);
+          ctx.fill();
+
+          ctx.save();
+          ctx.fillStyle = "#120E1A";
+          ctx.translate(140 + Math.cos(angle + arc / 2) * 85, 140 + Math.sin(angle + arc / 2) * 85);
+          ctx.rotate(angle + arc / 2 + Math.PI / 2);
+          ctx.font = 'bold 10px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(spinData[i].title, -ctx.measureText(spinData[i].title).width / 2, 0);
+          ctx.restore();
+        }
+      }
+
+      function rotateWheel() {
+        spinTime += 30;
+        if(spinTime >= spinTimeTotal) {
+          clearTimeout(spinTimeout);
+          const degrees = startAngle * 180 / Math.PI + 90;
+          const index = Math.floor((360 - degrees % 360) / (arc * 180 / Math.PI));
+          
+          const resCard = document.getElementById("spin-result-card");
+          document.getElementById("spin-card-title").innerHTML = "🎉 Terbuka: " + spinData[index].title;
+          document.getElementById("spin-card-desc").innerText = spinData[index].desc;
+          resCard.style.display = "block";
+
+          playYaySound();
+          triggerConfetti();
+
+          document.getElementById("spinBtn").disabled = false;
+          return;
+        }
+        const spinAngle = spinAngleStart - (spinAngleStart * (spinTime / spinTimeTotal));
+        startAngle += (spinAngle * Math.PI / 180);
+        drawWheel();
+        spinTimeout = setTimeout(rotateWheel, 30);
+      }
+
+      function spinWheel() {
+        document.getElementById("spinBtn").disabled = true;
+        document.getElementById("spin-result-card").style.display = "none";
+        spinAngleStart = Math.random() * 10 + 10;
+        spinTime = 0; spinTimeTotal = Math.random() * 2000 + 3000;
+        rotateWheel();
+      }
+
+      /* GAME 2: KUIS */
+      function checkQuiz(isCorrect) {
+        const res = document.getElementById('quiz-res');
+        res.style.color = isCorrect ? '#2DD4BF' : '#FF4F9A';
+        res.innerHTML = isCorrect ? '🎉 Tepat! Mebel dan Gula Jawa adalah produk unggulan lain di Tampirwetan 2!' : '❌ Jawaban kurang tepat! Jawaban yang benar: Mebel & Gula Jawa.';
+        
+        if (isCorrect) {
+          playYaySound();
+          triggerConfetti();
+        }
+      }
+
+      /* GAME 3: CALCULATOR */
+      function checkCalc() {
+        const val = parseInt(document.getElementById('calc-ans').value);
+        const res = document.getElementById('calc-res');
+
+        if (val === 60000 || val === 60) {
+          res.style.color = '#2DD4BF';
+          res.innerHTML = '🎉 Jawaban Tepat! <br/>Laba per bungkus = Rp 8.000 - Rp 5.000 = Rp 3.000<br/>Total Laba = 20 bungkus × Rp 3.000 = <strong>Rp 60.000 / hari</strong>!';
+          playYaySound();
+          triggerConfetti();
+        } else {
+          res.style.color = '#FF4F9A';
+          res.innerHTML = '❌ Masih belum tepat. <br/>Coba hitung: (Rp 8.000 - Rp 5.000) = Rp 3.000. Lalu kalikan 20 bungkus!';
+        }
+      }
+
+      /* GAME 4: TRUE / FALSE */
+      function checkTF(ans) {
+        const res = document.getElementById('tf-res');
+        res.style.color = ans ? '#2DD4BF' : '#FF4F9A';
+        res.innerHTML = ans ? '🎉 Benar! Semua pemesanan produk terhubung langsung ke pemilik UMKM tanpa perantara!' : '❌ Jawaban salah, penyataan di atas adalah BENAR.';
+        
+        if (ans) {
+          playYaySound();
+          triggerConfetti();
+        }
+      }
+
+      /* GAME 5: MEMORY CARD GAME */
+      const cardIcons = ['🍪', '🍪', '🌴', '🌴', '🪑', '🪑', '🍠', '🍠'];
+      let flippedCards = [];
+      let matchedCount = 0;
+
+      function initMemoryGame() {
+        const grid = document.getElementById('cardsGrid');
+        grid.innerHTML = '';
+        flippedCards = []; matchedCount = 0;
+        document.getElementById('memory-res').innerText = '';
+        
+        const shuffled = [...cardIcons].sort(() => 0.5 - Math.random());
+        shuffled.forEach((icon, idx) => {
+          const card = document.createElement('div');
+          card.className = 'memory-card sound-click';
+          card.dataset.icon = icon;
+          card.dataset.id = idx;
+          card.innerText = '❓';
+          card.onclick = () => flipCard(card);
+          grid.appendChild(card);
+        });
+      }
+
+      function flipCard(card) {
+        if (flippedCards.length < 2 && !card.classList.contains('flipped')) {
+          card.classList.add('flipped');
+          card.innerText = card.dataset.icon;
+          flippedCards.push(card);
+
+          if (flippedCards.length === 2) {
+            if (flippedCards[0].dataset.icon === flippedCards[1].dataset.icon) {
+              matchedCount += 2;
+              flippedCards = [];
+              if (matchedCount === cardIcons.length) {
+                document.getElementById('memory-res').style.color = '#2DD4BF';
+                document.getElementById('memory-res').innerText = '🎉 Selamat! Kamu berhasil mencocokkan semua simbol produk!';
+                playYaySound();
+                triggerConfetti();
+              }
+            } else {
+              setTimeout(() => {
+                flippedCards.forEach(c => { c.classList.remove('flipped'); c.innerText = '❓'; });
+                flippedCards = [];
+              }, 800);
+            }
+          }
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        drawWheel();
+        
+        const activeImg = document.getElementById('active-photo');
+        if (activeImg) {
+          activeImg.addEventListener('error', handlePhotoError);
+          activeImg.addEventListener('load', handlePhotoSuccess);
+        }
+
+        document.querySelectorAll('.sound-hover').forEach(el => el.addEventListener('mouseenter', playHoverSound));
+        document.querySelectorAll('.sound-click').forEach(el => el.addEventListener('click', playClickSound));
+      });
+    </script>
+  </body>
+</html>

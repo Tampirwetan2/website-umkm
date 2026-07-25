@@ -1,0 +1,432 @@
+---
+// src/pages/kebijakan.astro - Kebijakan Warga & Pengunjung (UI Enhanced + Sound Effects)
+---
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kebijakan Warga & Pengunjung - Tampirwetan 2</title>
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+      :root {
+        --bg-main: #0D0914;
+        --card-bg: rgba(24, 18, 36, 0.75);
+        --accent-yellow: #FFC93C;
+        --accent-teal: #2DD4BF;
+        --accent-purple: #A855F7;
+        --text-bright: #F5F0FA;
+        --text-muted: #B3A3C7;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body { 
+        font-family: 'Plus Jakarta Sans', sans-serif; 
+        background: var(--bg-main); 
+        color: var(--text-bright); 
+        min-height: 100vh;
+        padding: 40px 20px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Animated Glowing Background Orbs */
+      .bg-orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(100px);
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.35;
+        animation: floatOrb 10s infinite alternate ease-in-out;
+      }
+      .bg-orb-1 {
+        width: 350px;
+        height: 350px;
+        background: var(--accent-purple);
+        top: -50px;
+        left: -50px;
+      }
+      .bg-orb-2 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent-teal);
+        bottom: -50px;
+        right: -50px;
+        animation-delay: -5s;
+      }
+
+      @keyframes floatOrb {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(40px, 50px) scale(1.15); }
+      }
+
+      /* Container Main Card */
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 900px; 
+        margin: 0 auto; 
+        background: var(--card-bg); 
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        padding: 45px; 
+        border-radius: 28px; 
+        border: 1px solid rgba(255, 255, 255, 0.12); 
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1); 
+        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Top Navigation Button */
+      .back-btn { 
+        color: var(--accent-teal); 
+        text-decoration: none; 
+        font-weight: 600; 
+        font-size: 0.95rem;
+        display: inline-flex; 
+        align-items: center; 
+        gap: 10px; 
+        padding: 10px 20px;
+        background: rgba(45, 212, 191, 0.1);
+        border: 1px solid rgba(45, 212, 191, 0.25);
+        border-radius: 30px;
+        margin-bottom: 30px; 
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+      .back-btn:hover { 
+        transform: translateX(-5px);
+        background: rgba(45, 212, 191, 0.2);
+        box-shadow: 0 0 15px rgba(45, 212, 191, 0.3);
+      }
+
+      /* Header Section */
+      .header-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--accent-yellow), #F59E0B);
+        color: #120E1A;
+        font-weight: 800;
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+      }
+
+      h1 { 
+        font-family: 'Unbounded', sans-serif; 
+        color: #FFFFFF; 
+        font-size: clamp(1.8rem, 4vw, 2.4rem); 
+        line-height: 1.3;
+        margin-bottom: 12px; 
+        letter-spacing: -0.5px;
+      }
+
+      .intro-text { 
+        line-height: 1.8; 
+        color: var(--text-muted); 
+        font-size: 1.05rem; 
+        margin-bottom: 35px;
+      }
+
+      /* Feature Cards Grid (Interactive Layout) */
+      .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 35px;
+      }
+
+      .card-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 25px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .card-item::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 3px;
+        background: linear-gradient(90deg, transparent, var(--accent-yellow), transparent);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .card-item:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 201, 60, 0.4);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+      }
+
+      .card-item:hover::before {
+        opacity: 1;
+      }
+
+      .icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 18px;
+        transition: transform 0.3s ease;
+      }
+
+      .card-item:hover .icon-box {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .icon-yellow { background: rgba(255, 201, 60, 0.15); color: var(--accent-yellow); }
+      .icon-teal { background: rgba(45, 212, 191, 0.15); color: var(--accent-teal); }
+      .icon-purple { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); }
+
+      .card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-bottom: 10px;
+      }
+
+      .card-desc {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Animated WhatsApp Contact Banner */
+      .contact-box { 
+        background: linear-gradient(135deg, rgba(255, 201, 60, 0.12) 0%, rgba(45, 212, 191, 0.12) 100%); 
+        border: 1px solid rgba(255, 201, 60, 0.35); 
+        padding: 25px 30px; 
+        border-radius: 20px; 
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        animation: pulseBorder 3s infinite ease-in-out;
+      }
+
+      @keyframes pulseBorder {
+        0%, 100% { border-color: rgba(255, 201, 60, 0.35); }
+        50% { border-color: rgba(45, 212, 191, 0.6); }
+      }
+
+      .contact-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .contact-info i {
+        font-size: 2rem;
+        color: var(--accent-yellow);
+      }
+
+      .contact-text p {
+        color: var(--text-bright);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .contact-text strong {
+        color: var(--accent-yellow);
+      }
+
+      .wa-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #25D366;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 12px 24px;
+        border-radius: 30px;
+        text-decoration: none;
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .wa-button:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+        background: #22bf5b;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container { padding: 25px 20px; }
+        .contact-box { flex-direction: column; text-align: center; }
+        .contact-info { flex-direction: column; }
+        .wa-button { width: 100%; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Background Animated Orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <div class="container">
+      <a href="/" class="back-btn sound-click"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+      
+      <span class="header-badge">Portal Digital</span>
+      <h1>Kebijakan Warga & Pembeli</h1>
+      <p class="intro-text">
+        Selamat datang di Portal Digital Dusun Tampirwetan 2, Candimulyo, Magelang. Kebijakan ini disusun untuk menjaga kenyamanan bersama antara warga dusun, pengurus Karang Taruna, dan para pengunjung/pembeli.
+      </p>
+
+      <!-- Interactive Grid Cards -->
+      <div class="grid-container">
+        
+        <div class="card-item sound-hover">
+          <div class="icon-box icon-yellow">
+            <i class="fas fa-store"></i>
+          </div>
+          <div class="card-title">Pembelian Langsung</div>
+          <p class="card-desc">
+            Bagi pembeli yang ingin membeli oleh-oleh khas (Pothil, Gula Jawa, Mebel, dll.) dipersilahkan datang langsung ke lokasi UMKM terkait di Tampirwetan 2.
+          </p>
+        </div>
+
+        <div class="card-item sound-hover">
+          <div class="icon-box icon-teal">
+            <i class="fas fa-hands-holding-circle"></i>
+          </div>
+          <div class="card-title">Kenyamanan Bersama</div>
+          <p class="card-desc">
+            Pembeli yang berkunjung langsung diharapkan dapat menjaga ketertiban, kebersihan lingkungan, serta menghormati norma kearifan lokal warga dusun.
+          </p>
+        </div>
+
+        <div class="card-item sound-hover">
+          <div class="icon-box icon-purple">
+            <i class="fas fa-truck-fast"></i>
+          </div>
+          <div class="card-title">Pemesanan Daring</div>
+          <p class="card-desc">
+            Transaksi dan pemesanan produk terhubung langsung dengan kontak pemilik UMKM atau pengurus Karang Taruna tanpa perantara pihak ketiga.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Contact Call To Action -->
+      <div class="contact-box">
+        <div class="contact-info">
+          <i class="fas fa-headset"></i>
+          <div class="contact-text">
+            <p>Pertanyaan seputar informasi dusun & pemesanan produk?</p>
+            <p>Hubungi Contact Person Karang Taruna: <strong>Galang</strong></p>
+          </div>
+        </div>
+        <a href="https://wa.me/6285701511074" target="_blank" rel="noopener" class="wa-button sound-click">
+          <i class="fab fa-whatsapp"></i> Hubungi WhatsApp
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Web Audio API Script (Suara Sintetis Tanpa Perlu File MP3 External) -->
+    <script>
+      let audioCtx = null;
+
+      function initAudio() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+      }
+
+      // Suara Hover (Pop Lembut)
+      function playHoverSound() {
+        initAudio();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime); // Nada A4
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08); // Naik ke A5
+        
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      }
+
+      // Suara Klik (Click/Tap Ceria)
+      function playClickSound() {
+        initAudio();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.12);
+        
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.12);
+      }
+
+      // Event Listeners
+      document.addEventListener('DOMContentLoaded', () => {
+        // Efek Suara Hover pada Kartu
+        document.querySelectorAll('.sound-hover').forEach(element => {
+          element.addEventListener('mouseenter', playHoverSound);
+        });
+
+        // Efek Suara Klik pada Tombol
+        document.querySelectorAll('.sound-click').forEach(element => {
+          element.addEventListener('click', playClickSound);
+        });
+      });
+    </script>
+  </body>
+</html>

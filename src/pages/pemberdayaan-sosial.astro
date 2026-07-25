@@ -1,0 +1,526 @@
+---
+// src/pages/pemberdayaan-sosial.astro - Halaman Potensi Pemberdayaan & Sosial
+---
+
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pemberdayaan & Sosial - Tampirwetan 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-bg: #120E1A;
+        --color-ink: #F5F0FA;
+        --color-muted: #B3A3C7;
+        --color-violet: #8B5CF6;
+        --color-magenta: #FF4F9A;
+        --color-amber: #FFC93C;
+        --color-teal: #2DD4BF;
+        --color-orange: #FF7849;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0; padding: 0; color: var(--color-ink);
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255,79,154,0.25), transparent 45%),
+          radial-gradient(circle at 88% 82%, rgba(139,92,246,0.25), transparent 45%),
+          var(--color-bg);
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+      .container { max-width: 900px; margin: 0 auto; padding: 120px 20px 50px 20px; }
+
+      /* ===== NAVIGASI ===== */
+      .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 22px 0; background: transparent; transition: background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+      .navbar.scrolled { background: rgba(18,14,26,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 12px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+      .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+      .nav-brand { font-family: 'Unbounded', sans-serif; font-size: 1.05rem; font-weight: 700; color: #fff; text-decoration: none; }
+      .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; align-items: center; }
+      .nav-item { position: relative; display: flex; align-items: center; height: 100%; padding: 14px 0; }
+      .nav-item > a { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #fff; text-decoration: none; }
+      .nav-item > a:hover { color: var(--color-amber) !important; }
+      .dropdown-toggle { background: none; border: none; cursor: pointer; padding: 4px 4px 4px 8px; color: rgba(255,255,255,0.75); font-size: 0.65rem; display: inline-flex; align-items: center; transition: color 0.2s ease, transform 0.15s ease; }
+      .dropdown-toggle:hover { color: var(--color-amber); }
+      .dropdown-toggle:active { transform: scale(0.88); }
+      .dropdown-toggle i { transition: transform 0.25s ease; }
+      .nav-item.open .dropdown-toggle { color: var(--color-amber); }
+      .nav-item.open .dropdown-toggle i { transform: rotate(180deg); }
+      .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: #1C1626; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.55); padding: 8px; min-width: 210px; list-style: none; margin: 0; border-radius: 14px; z-index: 1000; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
+      .nav-item.open .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+      @media (hover: hover) and (pointer: fine) {
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+      }
+      .dropdown-menu a { display: block; padding: 10px 18px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 0.85rem; color: var(--color-muted); text-decoration: none; text-align: center; border-radius: 8px; transition: all 0.2s; }
+      .dropdown-menu a:hover { background: rgba(255,255,255,0.06); color: var(--color-magenta) !important; }
+
+      /* TOMBOL KEMBALI */
+      .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--color-amber);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.88rem;
+        margin-bottom: 30px;
+        padding: 10px 20px;
+        background: rgba(28, 22, 38, 0.6);
+        border: 1px solid rgba(255, 201, 60, 0.3);
+        border-radius: 999px;
+        backdrop-filter: blur(12px);
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      }
+      .btn-back:hover {
+        background: var(--color-amber);
+        color: #120E1A;
+        transform: translateX(-5px);
+        box-shadow: 0 0 20px rgba(255, 201, 60, 0.4);
+      }
+
+      /* HEADER CARD */
+      .header-card {
+        background: rgba(28, 22, 38, 0.72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 40px 30px;
+        margin-bottom: 35px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(255, 79, 154, 0.15);
+      }
+      .header-eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--color-magenta);
+        font-weight: 800;
+        font-size: 0.78rem;
+        margin: 0 0 10px 0;
+      }
+      .header-card h1 {
+        font-family: 'Unbounded', sans-serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #fff;
+        margin: 0 0 14px 0;
+        background: linear-gradient(90deg, #FFFFFF, var(--color-magenta));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .header-card p {
+        color: var(--color-muted);
+        margin: 0;
+        font-size: 0.98rem;
+        line-height: 1.6;
+      }
+
+      /* ITEM CARD POTENSI */
+      .item-card {
+        background: rgba(28, 22, 38, 0.65);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 32px;
+        margin-bottom: 30px;
+        box-shadow: 0 16px 32px rgba(0,0,0,0.4);
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+      .item-card:hover {
+        border-color: rgba(255, 79, 154, 0.4);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 25px rgba(255, 79, 154, 0.2);
+      }
+
+      .card-header-flex {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .icon-badge-page {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #FF8AC0, var(--color-magenta));
+        box-shadow: 0 8px 18px rgba(255,79,154,0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .item-card:hover .icon-badge-page {
+        transform: scale(1.1) rotate(-6deg);
+      }
+
+      .item-card h3 {
+        font-family: 'Unbounded', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin: 0;
+      }
+      .item-card p {
+        line-height: 1.8;
+        color: var(--color-muted);
+        font-size: 0.95rem;
+        margin: 0 0 22px 0;
+      }
+
+      /* MEDIA GRID & PHOTO BOX */
+      .media-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .photo-box {
+        width: 100%;
+        height: 220px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: rgba(18, 14, 26, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        position: relative;
+      }
+      .photo-box img, .photo-box video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .photo-box:hover img, .photo-box:hover video {
+        transform: scale(1.05);
+      }
+
+      /* FOOTER */
+      .footer { background: linear-gradient(160deg, #241534, #3B1030); padding: 60px 0 40px 0; width: 100%; box-sizing: border-box; margin-top: 70px; }
+      .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding: 0 20px; }
+      .footer-brand h3 { font-family: 'Unbounded', sans-serif; font-size: 1.4rem; font-weight: 700; color: #fff; margin: 0 0 15px 0; }
+      .footer-brand h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; text-transform: uppercase; color: var(--color-amber); margin: 20px 0 10px 0; }
+      .footer-brand p { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+      .footer-column h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--color-amber); margin: 0 0 20px 0; }
+      .footer-links { list-style: none; padding: 0; margin: 0; }
+      .footer-links li { margin-bottom: 12px; }
+      .footer-links a { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.2s ease; }
+      .footer-links a:hover { color: var(--color-amber); }
+      .footer-follow { display: flex; align-items: center; gap: 15px; margin-top: 25px; }
+      .footer-follow span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: bold; color: #fff; }
+      .footer-follow-icons { display: flex; gap: 15px; }
+      .footer-follow-icons a { color: var(--color-amber); font-size: 1.2rem; transition: transform 0.2s ease; }
+      .footer-follow-icons a:hover { transform: scale(1.15); color: #fff; }
+      .footer-bottom { max-width: 1100px; margin: 40px auto 0 auto; padding: 20px 20px 0 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+      /* TOMBOL WA MENGAMBANG */
+      .fab-whatsapp { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 14px 28px rgba(18,140,126,0.4); z-index: 500; text-decoration: none; transition: transform 0.2s ease; }
+      .fab-whatsapp:hover { transform: scale(1.1); }
+
+      /* ANIMASI EFEK POP-BOUNCE & PARTIKEL TERBANG */
+      .pop-bounce {
+        animation: popBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      @keyframes popBounce {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.35) rotate(12deg); }
+        70% { transform: scale(0.9) rotate(-6deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+
+      .theme-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        font-size: 1.5rem;
+        color: var(--color-magenta);
+        animation: themeFloat 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+      }
+      @keyframes themeFloat {
+        0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--vx)), calc(-50% + var(--vy))) scale(1.4) rotate(180deg); }
+      }
+
+      @media (max-width: 768px) {
+        .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      }
+      @media (max-width: 640px) {
+        .container { padding: 100px 16px 40px 16px; }
+        .header-card { padding: 30px 20px; }
+        .header-card h1 { font-size: 1.7rem; }
+        .item-card { padding: 22px; }
+        .photo-box { height: 200px; }
+        .nav-links { gap: 14px; }
+        .nav-item > a { font-size: 0.68rem; letter-spacing: 1px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAVIGASI UTAMA -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="/" class="nav-brand">Tampirwetan II</a>
+        <ul class="nav-links">
+          <li class="nav-item has-dropdown">
+            <a href="/">Beranda</a>
+            <button type="button" class="dropdown-toggle" aria-label="Buka menu Beranda" onclick="toggleDropdown(event, this)"><i class="fas fa-chevron-down"></i></button>
+            <ul class="dropdown-menu">
+              <li><a href="/#sejarah">Asal-Usul & Sejarah</a></li>
+              <li><a href="/#potensi">Potensi Dusun</a></li>
+              <li><a href="/#kebudayaan">Kebudayaan & Tradisi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="/sentra-rasa">Sentra Rasa</a>
+            <button type="button" class="dropdown-toggle" aria-label="Buka menu Sentra Rasa" onclick="toggleDropdown(event, this)"><i class="fas fa-chevron-down"></i></button>
+            <ul class="dropdown-menu">
+              <li><a href="/sentra-rasa#katalog">Katalog Produk</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="#tentang-dusun">Tentang Kami</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- Tombol Kembali -->
+      <a href="/#potensi" class="btn-back"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+      
+      <!-- Header Halaman -->
+      <div class="header-card">
+        <p class="header-eyebrow">Kemasyarakatan & Kesehatan</p>
+        <h1>Pemberdayaan & Sosial</h1>
+        <p>Geliat kebersamaan warga dalam layanan kesehatan, keagamaan, dan kelestarian lingkungan.</p>
+      </div>
+
+      <!-- Item 1: PKK & Posyandu -->
+      <div class="item-card">
+        <div class="card-header-flex">
+          <div class="icon-badge-page"><i class="fas fa-heart-pulse"></i></div>
+          <h3>Kegiatan PKK & Posyandu</h3>
+        </div>
+        <p>Pelayanan kesehatan berkala untuk balita dan lansia serta wadah pembinaan dan pelatihan keterampilan sosial bagi ibu-ibu dusun.</p>
+        
+        <div class="media-grid">
+          <div class="photo-box">
+            <img src="/pkk1.png" alt="Foto Kegiatan PKK" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'display:flex; align-items:center; justify-content:center; height:100%; color:#888; font-style:italic;\'>[ Masukkan Foto PKK ke public/pkk1.png ]</div>';" />
+          </div>
+          <div class="photo-box">
+            <img src="/pkk2.jpg" alt="Foto Kegiatan PKK" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'display:flex; align-items:center; justify-content:center; height:100%; color:#888; font-style:italic;\'>[ Masukkan Foto PKK ke public/pkk2.jpg ]</div>';" />
+          </div>
+          <div class="photo-box">
+            <img src="/posyandu.jpg" alt="Foto Posyandu" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'display:flex; align-items:center; justify-content:center; height:100%; color:#888; font-style:italic;\'>[ Masukkan Foto Posyandu ke public/posyandu.jpg ]</div>';" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2: TPQ -->
+      <div class="item-card">
+        <div class="card-header-flex">
+          <div class="icon-badge-page"><i class="fas fa-book-quran"></i></div>
+          <h3>Taman Pendidikan Al-Qur'an (TPQ)</h3>
+        </div>
+        <p>Sarana pembinaan karakter spiritual, akhlak mulia, dan pengajaran Al-Qur'an bagi anak-anak Tampirwetan 2 sejak usia dini.</p>
+        
+        <div class="media-grid">
+          <div class="photo-box">
+            <img src="/tpq1.jpg" alt="Foto TPQ 1" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'display:flex; align-items:center; justify-content:center; height:100%; color:#888; font-style:italic;\'>[ Masukkan Foto TPQ ke public/tpq1.jpg ]</div>';" />
+          </div>
+          <div class="photo-box">
+            <img src="/tpq2.jpg" alt="Foto TPQ 2" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'display:flex; align-items:center; justify-content:center; height:100%; color:#888; font-style:italic;\'>[ Masukkan Foto TPQ ke public/tpq2.jpg ]</div>';" />
+          </div>
+          <div class="photo-box">
+            <video controls autoplay loop muted playsinline>
+              <source src="/tpq3.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video.
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3: Bank Sampah -->
+      <div class="item-card">
+        <div class="card-header-flex">
+          <div class="icon-badge-page"><i class="fas fa-recycle"></i></div>
+          <h3>Bank Sampah Mandiri</h3>
+        </div>
+        <p>Inovasi pemilahan dan daur ulang sampah rumah tangga untuk menciptakan lingkungan dusun yang bersih, asri, dan berdaya secara ekonomis.</p>
+        
+        <div class="media-grid">
+          <div class="photo-box">
+            <img src="/banksampah.jpg" alt="Foto Bank Sampah" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'display:flex; align-items:center; justify-content:center; height:100%; color:#888; font-style:italic;\'>[ Masukkan Foto Bank Sampah ke public/banksampah.jpg ]</div>';" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER LENGKAP -->
+    <footer class="footer" id="tentang-dusun">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Tampirwetan II</h3>
+          <h4>Warta Dusun & Karang Taruna</h4>
+          <p>Dapatkan cerita inspiratif, pembaharuan produk UMKM, dan kabar berkala langsung dari pemuda Karang Taruna Dusun Tampirwetan 2.</p>
+          <div class="footer-follow">
+            <span>Follow Us</span>
+            <div class="footer-follow-icons">
+              <a href="https://www.instagram.com/karangtaruna_tampirwetan2?igsh=MXVveWY3MnZhbGJsdw==" target="_blank" rel="noopener" aria-label="Instagram Karang Taruna"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.tiktok.com/@kt_tampirwetan2?_r=1&_t=ZS-98IQo1biFZE" target="_blank" rel="noopener" aria-label="TikTok Karang Taruna"><i class="fab fa-tiktok"></i></a>
+              <a href="https://wa.me/6285701511074" target="_blank" rel="noopener" aria-label="WhatsApp Contact Person"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Tentang Kami</h4>
+          <ul class="footer-links">
+            <li><a href="/#sejarah">Profil Dusun</a></li>
+            <li><a href="https://wa.me/6285701511074" target="_blank" rel="noopener">Contact Person</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Bantuan Hubungan</h4>
+          <ul class="footer-links">
+            <li><a href="/kebijakan">Kebijakan Warga</a></li>
+            <li><a href="/syarat-ketentuan">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Jelajahi Magelang</h4>
+          <ul class="footer-links">
+            <li><a href="/edu-singkong">Edu Olahan Singkong & Game</a></li>
+            <li><a href="/sentra-rasa">Kedai & Oleh-Oleh</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 KREASI DIGITAL TAMPIRWETAN 2. ALL RIGHTS RESERVED.</div>
+    </footer>
+
+    <!-- TOMBOL WHATSAPP MENGAMBANG (CONTACT PERSON) -->
+    <a class="fab-whatsapp" href="https://wa.me/6285701511074" target="_blank" rel="noopener" aria-label="Hubungi Contact Person Galang">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ENGINE JAVASCRIPT EFEK INTERAKTIF & NAVIGASI -->
+    <script is:inline>
+      /* 1. NAVIGASI DROPDOWN & SCROLL NAVBAR */
+      function toggleDropdown(event, btn) {
+        event.preventDefault();
+        event.stopPropagation();
+        const item = btn.closest('.nav-item');
+        const alreadyOpen = item.classList.contains('open');
+        document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+        if (!alreadyOpen) item.classList.add('open');
+      }
+      
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+      });
+
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 40) navbar.classList.add('scrolled');
+          else navbar.classList.remove('scrolled');
+          document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+        }, { passive: true });
+      }
+
+      /* 2. EFEK TILT 3D KARTU */
+      document.querySelectorAll('.item-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+        card.style.transition = 'transform 0.15s ease';
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+
+      /* 3. AUDIO WEB AUDIO API & PARTIKEL SAAT DIKLIK */
+      let audioCtx = null;
+
+      function playChimeSound() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1040, audioCtx.currentTime + 0.22);
+
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.22);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.22);
+      }
+
+      document.querySelectorAll('.item-card').forEach((box) => {
+        box.addEventListener('click', function(e) {
+          const iconBadge = this.querySelector('.icon-badge-page');
+          const title = this.querySelector('h3')?.innerText.toLowerCase() || '';
+          const rect = this.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+
+          // Animasi membal ikon
+          if (iconBadge) {
+            iconBadge.classList.remove('pop-bounce');
+            void iconBadge.offsetWidth;
+            iconBadge.classList.add('pop-bounce');
+          }
+
+          // Bunyikan Suara Chime
+          playChimeSound();
+
+          // Pilih Ikon Partikel Berdasarkan Judul Kartu
+          let particleIcon = 'fa-heart';
+          if (title.includes('tpq') || title.includes('qur\'an')) particleIcon = 'fa-star';
+          else if (title.includes('sampah') || title.includes('daur ulang')) particleIcon = 'fa-recycle';
+          else if (title.includes('pkk') || title.includes('posyandu')) particleIcon = 'fa-heart';
+
+          // Buat Partikel Terbang
+          for (let i = 0; i < 6; i++) {
+            const p = document.createElement('div');
+            p.className = 'theme-particle';
+            p.innerHTML = `<i class="fas ${particleIcon}"></i>`;
+            
+            const vx = (Math.random() - 0.5) * 160;
+            const vy = -80 - Math.random() * 80;
+            
+            p.style.setProperty('--vx', `${vx}px`);
+            p.style.setProperty('--vy', `${vy}px`);
+            p.style.left = `${centerX}px`;
+            p.style.top = `${centerY}px`;
+
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 900);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

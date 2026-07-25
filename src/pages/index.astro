@@ -1,0 +1,997 @@
+---
+// src/pages/index.astro - Halaman Beranda Utama (Dark Mode, Colorful Glow, Glassmorphism)
+---
+
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jelajah Tampirwetan 2 - Sejarah, Alam & Budaya Magelang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-bg: #120E1A;
+        --color-ink: #F5F0FA;
+        --color-muted: #B3A3C7;
+        --color-violet: #8B5CF6;
+        --color-magenta: #FF4F9A;
+        --color-amber: #FFC93C;
+        --color-teal: #2DD4BF;
+        --color-orange: #FF7849;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0; padding: 0; color: var(--color-ink);
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255,79,154,0.30), transparent 45%),
+          radial-gradient(circle at 88% 12%, rgba(255,201,60,0.25), transparent 45%),
+          radial-gradient(circle at 78% 78%, rgba(45,212,191,0.25), transparent 48%),
+          radial-gradient(circle at 18% 85%, rgba(139,92,246,0.30), transparent 48%),
+          var(--color-bg);
+        background-attachment: fixed;
+      }
+      .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+      /* Orb latar belakang */
+      .ambient-orbs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+      .orb { position: absolute; border-radius: 50%; filter: blur(70px); }
+      .orb-1 { width: 380px; height: 380px; background: var(--color-magenta); opacity: 0.28; top: 6%; left: -8%; animation: floatA 24s ease-in-out infinite; }
+      .orb-2 { width: 420px; height: 420px; background: var(--color-teal); opacity: 0.24; bottom: 8%; right: -10%; animation: floatB 28s ease-in-out infinite; }
+      .orb-3 { width: 320px; height: 320px; background: var(--color-amber); opacity: 0.22; top: 42%; left: 48%; animation: floatC 32s ease-in-out infinite; }
+      .orb-4 { width: 260px; height: 260px; background: var(--color-violet); opacity: 0.24; top: 68%; left: 8%; animation: floatA 26s ease-in-out infinite reverse; }
+      @keyframes floatA { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(50px,60px) scale(1.15); } }
+      @keyframes floatB { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-60px,-40px) scale(1.1); } }
+      @keyframes floatC { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-50px) scale(0.9); } }
+
+      /* ===== NAVIGASI ===== */
+      .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 22px 0; background: transparent; transition: background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+      .navbar.scrolled { background: rgba(18,14,26,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 12px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+      .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+      .nav-brand { font-family: 'Unbounded', sans-serif; font-size: 1.05rem; font-weight: 700; color: #fff; text-decoration: none; }
+      .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; align-items: center; }
+      .nav-item { position: relative; display: flex; align-items: center; height: 100%; padding: 14px 0; }
+      .nav-item > a { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #fff; text-decoration: none; }
+      .nav-item > a:hover { color: var(--color-amber) !important; }
+      .dropdown-toggle { background: none; border: none; cursor: pointer; padding: 4px 4px 4px 8px; color: rgba(255,255,255,0.75); font-size: 0.65rem; display: inline-flex; align-items: center; transition: color 0.2s ease, transform 0.15s ease; }
+      .dropdown-toggle:hover { color: var(--color-amber); }
+      .dropdown-toggle:active { transform: scale(0.88); }
+      .dropdown-toggle i { transition: transform 0.25s ease; }
+      .nav-item.open .dropdown-toggle { color: var(--color-amber); }
+      .nav-item.open .dropdown-toggle i { transform: rotate(180deg); }
+      .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: #1C1626; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 40px rgba(0,0,0,0.55); padding: 8px; min-width: 210px; list-style: none; margin: 0; border-radius: 14px; z-index: 1000; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
+      .nav-item.open .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+      @media (hover: hover) and (pointer: fine) {
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+      }
+      .dropdown-menu a { display: block; padding: 10px 18px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 0.85rem; color: var(--color-muted); text-decoration: none; text-align: center; border-radius: 8px; transition: all 0.2s; }
+      .dropdown-menu a:hover { background: rgba(255,255,255,0.06); color: var(--color-magenta) !important; }
+
+      /* ===== HERO ===== */
+      .hero { position: relative; background: linear-gradient(160deg, rgba(18,14,26,0.85), rgba(80,20,55,0.75)), url('/Design_header.png'); background-size: cover; background-position: center; text-align: center; padding: 170px 20px 90px 20px; }
+      .hero-content { filter: drop-shadow(0 4px 30px rgba(255,79,154,0.25)) drop-shadow(0 14px 26px rgba(0,0,0,0.5)); }
+      .hero-eyebrow { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--color-amber); margin: 0 0 18px 0; }
+      .hero h1 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 3.6rem; line-height: 1.08; margin: 0 0 18px 0; background: linear-gradient(90deg, #FFFFFF, var(--color-amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero-tagline { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 500; color: #fff; opacity: 0.95; margin: 0 0 32px 0; }
+      .hero-cta { display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: 999px; background: linear-gradient(90deg, var(--color-magenta), var(--color-amber)); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; text-decoration: none; box-shadow: 0 14px 28px rgba(255,79,154,0.4); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+      .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 20px 36px rgba(255,79,154,0.5); }
+      .hero-cta i { transition: transform 0.2s ease; }
+      .hero-cta:hover i { transform: translateY(3px); }
+
+      .ticker { overflow: hidden; white-space: nowrap; background: #1C1029; padding: 12px 0; }
+      .ticker-track { display: inline-block; animation: scrollTicker 20s linear infinite; }
+      .ticker-track span { display: inline-block; padding: 0 20px; font-family: 'Unbounded', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--color-ink); }
+      .ticker-track span.dot { color: var(--color-amber); padding: 0 6px; }
+      @keyframes scrollTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+      /* SLIDESHOW */
+      .slideshow-section { 
+        position: relative; 
+        width: 100%; 
+        padding: 40px 4%; 
+        box-sizing: border-box; 
+        overflow: hidden; 
+        background: linear-gradient(160deg, rgba(139,92,246,0.22), rgba(255,79,154,0.14) 45%, rgba(45,212,191,0.18) 100%), var(--color-bg); 
+      }
+      
+      .slideshow-frame { 
+        position: relative; 
+        width: 100%; 
+        max-width: 1000px; 
+        margin: 0 auto;
+        aspect-ratio: 16 / 9; 
+        border-radius: 24px; 
+        overflow: hidden; 
+        border: 1px solid rgba(139, 92, 246, 0.4); 
+        box-shadow: 
+          0 20px 40px rgba(0, 0, 0, 0.7),
+          0 0 30px rgba(139, 92, 246, 0.35),
+          0 0 70px rgba(255, 79, 154, 0.25); 
+        animation: purpleGlowPulse 5s ease-in-out infinite alternate;
+        background: #120E1A; 
+        user-select: none;
+      }
+
+      @keyframes purpleGlowPulse {
+        0% { border-color: rgba(139, 92, 246, 0.35); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(139, 92, 246, 0.3), 0 0 50px rgba(255, 79, 154, 0.2); }
+        50% { border-color: rgba(255, 79, 154, 0.5); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 45px rgba(139, 92, 246, 0.5), 0 0 85px rgba(255, 79, 154, 0.35); }
+        100% { border-color: rgba(45, 212, 191, 0.4); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 35px rgba(139, 92, 246, 0.4), 0 0 65px rgba(45, 212, 191, 0.25); }
+      }
+
+      .mySlides { 
+        display: none; 
+        width: 100%; 
+        height: 100%; 
+        cursor: zoom-in; 
+        position: relative;
+      }
+
+      .mySlides img, .mySlides video { 
+        width: 100%; 
+        height: 100%; 
+        object-fit: cover; 
+        object-position: center;
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      .slideshow-frame:hover .mySlides img, 
+      .slideshow-frame:hover .mySlides video {
+        transform: scale(1.04);
+      }
+
+      .slideshow-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(139,92,246,0.1) 0%, transparent 50%, rgba(18, 14, 26, 0.85) 100%);
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .fade { animation-name: purpleFadeEffect; animation-duration: 0.9s; }
+      @keyframes purpleFadeEffect { 
+        0% { opacity: 0; filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.8)); transform: scale(1.03); } 
+        50% { opacity: 0.7; }
+        100% { opacity: 1; filter: drop-shadow(0 0 0 transparent); transform: scale(1); } 
+      }
+
+      .nav-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        background: rgba(18, 14, 26, 0.65);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        color: #fff;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      }
+      .nav-arrow:hover {
+        background: rgba(139, 92, 246, 0.8);
+        border-color: rgba(255, 79, 154, 0.8);
+        transform: translateY(-50%) scale(1.12);
+        box-shadow: 0 0 20px rgba(255, 79, 154, 0.6);
+      }
+      .nav-arrow.prev { left: 16px; }
+      .nav-arrow.next { right: 16px; }
+
+      .zoom-hint { 
+        position: absolute; 
+        top: 18px; 
+        right: 18px; 
+        z-index: 15; 
+        background: rgba(18, 14, 26, 0.7); 
+        backdrop-filter: blur(10px); 
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        color: #fff; 
+        font-family: 'Plus Jakarta Sans', sans-serif; 
+        font-size: 0.75rem; 
+        font-weight: 600; 
+        padding: 8px 16px; 
+        border-radius: 999px; 
+        display: flex; 
+        align-items: center; 
+        gap: 6px; 
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 15px rgba(139, 92, 246, 0.2);
+      }
+
+      .slideshow-dots { 
+        position: absolute; 
+        bottom: 18px; 
+        left: 50%; 
+        transform: translateX(-50%); 
+        display: flex; 
+        gap: 10px; 
+        z-index: 15; 
+      }
+
+      .dot { 
+        height: 8px; 
+        width: 24px; 
+        background-color: rgba(255, 255, 255, 0.35); 
+        border-radius: 999px; 
+        display: inline-block; 
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); 
+        transition: all 0.3s ease; 
+        cursor: pointer; 
+      }
+      .dot:hover { background-color: rgba(255, 255, 255, 0.7); }
+      .dot.active { 
+        width: 38px; 
+        background: linear-gradient(90deg, var(--color-violet), var(--color-magenta)); 
+        box-shadow: 0 0 12px rgba(255, 79, 154, 0.6);
+      }
+
+      @media (max-width: 640px) {
+        .slideshow-frame { aspect-ratio: 4 / 3; }
+        .zoom-hint { font-size: 0.68rem; padding: 6px 12px; }
+        .nav-arrow { width: 36px; height: 36px; font-size: 0.85rem; }
+        .nav-arrow.prev { left: 10px; }
+        .nav-arrow.next { right: 10px; }
+      }
+
+      /* Panel Teks */
+      .text-card { background: rgba(28,22,38,0.72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 24px; padding: 44px 46px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 24px 50px rgba(0,0,0,0.5), 0 0 40px rgba(139,92,246,0.10); max-width: 900px; margin: 0 auto; }
+      .section-eyebrow { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; text-align: center; margin: 0 0 8px 0; }
+      .eyebrow-violet { color: #B39CFF; }
+      .eyebrow-teal { color: var(--color-teal); }
+      .eyebrow-magenta { color: var(--color-magenta); }
+      .text-card h2 { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1.9rem; color: var(--color-ink); text-align: center; margin-top: 0; margin-bottom: 20px; scroll-margin-top: 110px; }
+      .text-card p { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; line-height: 1.9; color: var(--color-muted); text-align: justify; margin: 0; }
+      .grid-intro { text-align: center !important; margin-bottom: 0 !important; }
+
+      /* GRID POTENSI & TRADISI (SISTEM RATA & SEJAJAR) */
+      .potensi-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+        gap: 20px; 
+        max-width: 1100px; 
+        margin: 30px auto 0 auto; 
+        align-items: stretch; 
+      }
+
+      /* KARTU POTENSI / BUDAYA */
+      .potensi-box { 
+        position: relative; 
+        overflow: hidden; 
+        background: rgba(28, 22, 38, 0.65); 
+        backdrop-filter: blur(16px); 
+        -webkit-backdrop-filter: blur(16px); 
+        padding: 32px 22px 28px 22px; 
+        border-radius: 20px; 
+        text-align: center; 
+        border: 1px solid rgba(255,255,255,0.08); 
+        box-shadow: 0 16px 32px rgba(0,0,0,0.4); 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .potensi-box::before { 
+        content: ""; 
+        position: absolute; 
+        top: -40px; 
+        left: 50%; 
+        transform: translateX(-50%); 
+        width: 140px; 
+        height: 140px; 
+        background: radial-gradient(circle, var(--glow-color, #8B5CF6), transparent 70%); 
+        opacity: 0.25; 
+        filter: blur(20px); 
+        pointer-events: none; 
+        z-index: 0; 
+        transition: opacity 0.3s ease; 
+      }
+
+      .potensi-box:hover { 
+        transform: translateY(-6px);
+        border-color: rgba(255,255,255,0.25); 
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 25px rgba(139,92,246,0.2); 
+      }
+
+      .potensi-box:hover::before { opacity: 0.55; }
+      .potensi-box > * { position: relative; z-index: 1; }
+
+      /* BADGE IKON DUSUN (POSISI PRESISI DI POJOK KANAN ATAS) */
+      .badge-tag { 
+        position: absolute; 
+        top: 12px; 
+        right: 12px; 
+        background: linear-gradient(135deg, var(--color-magenta), var(--color-amber)); 
+        color: #fff; 
+        font-family: 'Plus Jakarta Sans', sans-serif; 
+        font-size: 0.62rem; 
+        font-weight: 800; 
+        padding: 4px 10px; 
+        border-radius: 999px; 
+        z-index: 10; 
+        box-shadow: 0 4px 12px rgba(255,79,154,0.4); 
+        white-space: nowrap; 
+        letter-spacing: 0.3px;
+      }
+
+      /* IKON BADGE */
+      .icon-badge { 
+        width: 52px; 
+        height: 52px; 
+        border-radius: 16px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        margin: 0 auto 18px auto; 
+        color: #fff; 
+        font-size: 1.3rem; 
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        flex-shrink: 0;
+      }
+
+      .potensi-box:hover .icon-badge { transform: scale(1.1) rotate(-6deg); }
+
+      /* Animasi Pop-Bounce saat diklik */
+      .pop-bounce {
+        animation: popBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      @keyframes popBounce {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.35) rotate(12deg); }
+        70% { transform: scale(0.9) rotate(-6deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+
+      /* ===== EFEK SILUET JATHILAN & PARTIKEL ===== */
+      .jathilan-shadow-effect {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        font-size: 5rem;
+        color: rgba(255, 79, 154, 0.85);
+        filter: drop-shadow(0 0 25px rgba(255, 79, 154, 1)) blur(1px);
+        animation: shadowRise 1s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+      }
+
+      @keyframes shadowRise {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+        }
+        50% {
+          opacity: 0.9;
+          transform: translate(-50%, -120px) scale(1.6) rotate(10deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -180px) scale(2) rotate(20deg);
+        }
+      }
+
+      /* Percikan Bara Api Jathilan */
+      .spark-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        width: 8px;
+        height: 8px;
+        background: #FFC93C;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #FF4F9A, 0 0 20px #FFC93C;
+        animation: sparkOut 0.8s ease-out forwards;
+      }
+
+      @keyframes sparkOut {
+        0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2); }
+      }
+
+      /* Partikel Ikon Tematik Lainnya */
+      .theme-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        font-size: 1.5rem;
+        animation: themeFloat 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+      }
+
+      @keyframes themeFloat {
+        0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--vx)), calc(-50% + var(--vy))) scale(1.4) rotate(180deg); }
+      }
+
+      .bg-violet { background: linear-gradient(135deg, #A78BFA, var(--color-violet)); box-shadow: 0 8px 18px rgba(139,92,246,0.35); }
+      .bg-magenta { background: linear-gradient(135deg, #FF8AC0, var(--color-magenta)); box-shadow: 0 8px 18px rgba(255,79,154,0.35); }
+      .bg-amber { background: linear-gradient(135deg, #FFDD85, var(--color-amber)); box-shadow: 0 8px 18px rgba(255,201,60,0.35); }
+      .bg-teal { background: linear-gradient(135deg, #6EE7D8, var(--color-teal)); box-shadow: 0 8px 18px rgba(45,212,191,0.35); }
+      .bg-orange { background: linear-gradient(135deg, #FFAB85, var(--color-orange)); box-shadow: 0 8px 18px rgba(255,120,73,0.35); }
+
+      .potensi-box h4 { 
+        font-family: 'Unbounded', sans-serif; 
+        font-size: 1rem; 
+        margin: 0 0 10px 0; 
+        font-weight: 700; 
+        color: #FFFFFF; 
+      }
+
+      .potensi-box p { 
+        font-family: 'Plus Jakarta Sans', sans-serif; 
+        font-size: 0.85rem; 
+        line-height: 1.6; 
+        color: var(--color-muted); 
+        text-align: center; 
+        margin: 0; 
+      }
+
+      /* FOOTER */
+      .footer { background: linear-gradient(160deg, #241534, #3B1030); padding: 60px 0 40px 0; width: 100%; box-sizing: border-box; margin-top: 70px; }
+      .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding: 0 20px; }
+      .footer-brand h3 { font-family: 'Unbounded', sans-serif; font-size: 1.4rem; font-weight: 700; color: #fff; margin: 0 0 15px 0; }
+      .footer-brand h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; text-transform: uppercase; color: var(--color-amber); margin: 20px 0 10px 0; }
+      .footer-brand p { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+      .footer-column h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--color-amber); margin: 0 0 20px 0; }
+      .footer-links { list-style: none; padding: 0; margin: 0; }
+      .footer-links li { margin-bottom: 12px; }
+      .footer-links a { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.2s ease; }
+      .footer-links a:hover { color: var(--color-amber); }
+      .footer-follow { display: flex; align-items: center; gap: 15px; margin-top: 25px; }
+      .footer-follow span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: bold; color: #fff; }
+      .footer-follow-icons { display: flex; gap: 15px; }
+      .footer-follow-icons a { color: var(--color-amber); font-size: 1.2rem; transition: transform 0.2s ease; }
+      .footer-follow-icons a:hover { transform: scale(1.15); color: #fff; }
+      .footer-bottom { max-width: 1100px; margin: 40px auto 0 auto; padding: 20px 20px 0 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+      .fab-whatsapp { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 14px 28px rgba(18,140,126,0.4); z-index: 500; text-decoration: none; transition: transform 0.2s ease; }
+      .fab-whatsapp:hover { transform: scale(1.1); }
+
+      .lightbox { position: fixed; inset: 0; background: rgba(10,7,16,0.95); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 24px; }
+      .lightbox.open { display: flex; }
+      .lightbox-content img, .lightbox-content video { max-width: 90vw; max-height: 85vh; border-radius: 16px; box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+      .lightbox-close { position: absolute; top: 20px; right: 26px; background: rgba(255,255,255,0.1); border: none; color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+      .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+      @media (max-width: 768px) {
+        .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      }
+      @media (max-width: 640px) {
+        .hero { padding: 140px 20px 70px 20px; }
+        .hero h1 { font-size: 2.4rem; }
+        .text-card { padding: 32px 24px; }
+        .nav-links { gap: 14px; }
+        .nav-item > a { font-size: 0.68rem; letter-spacing: 1px; }
+        .slideshow-section { padding: 20px 4%; }
+        .slideshow-frame { height: 320px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+    </div>
+
+    <!-- NAVIGASI UTAMA -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="/" class="nav-brand">Tampirwetan II</a>
+        <ul class="nav-links">
+          <li class="nav-item has-dropdown">
+            <a href="/">Beranda</a>
+            <button type="button" class="dropdown-toggle" aria-label="Buka menu Beranda" onclick="toggleDropdown(event, this)"><i class="fas fa-chevron-down"></i></button>
+            <ul class="dropdown-menu">
+              <li><a href="#sejarah">Asal-Usul & Sejarah</a></li>
+              <li><a href="#potensi">Potensi Dusun</a></li>
+              <li><a href="#kebudayaan">Kebudayaan & Tradisi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="/sentra-rasa">Sentra Rasa</a>
+            <button type="button" class="dropdown-toggle" aria-label="Buka menu Sentra Rasa" onclick="toggleDropdown(event, this)"><i class="fas fa-chevron-down"></i></button>
+            <ul class="dropdown-menu">
+              <li><a href="/sentra-rasa#katalog">Katalog Produk</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="#tentang-dusun">Tentang Kami</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Pusat Olahan & UMKM · Candimulyo, Magelang</p>
+        <h1>Jelajah<br />Tampirwetan 2</h1>
+        <p class="hero-tagline">Sejarah, alam, dan budaya yang hidup di Lereng Magelang</p>
+        <a href="#potensi" class="hero-cta">Lihat Potensi Dusun <i class="fas fa-arrow-down"></i></a>
+      </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>SEJARAH</span><span class="dot">•</span><span>ALAM</span><span class="dot">•</span><span>BUDAYA</span><span class="dot">•</span><span>UMKM</span><span class="dot">•</span><span>TRADISI</span><span class="dot">•</span>
+        <span>SEJARAH</span><span class="dot">•</span><span>ALAM</span><span class="dot">•</span><span>BUDAYA</span><span class="dot">•</span><span>UMKM</span><span class="dot">•</span><span>TRADISI</span><span class="dot">•</span>
+      </div>
+    </div>
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow-section">
+      <div class="slideshow-frame" id="slideshowFrame">
+        <button class="nav-arrow prev" onclick="changeSlide(-1)" aria-label="Foto Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-arrow next" onclick="changeSlide(1)" aria-label="Foto Berikutnya"><i class="fas fa-chevron-right"></i></button>
+
+        <span class="zoom-hint"><i class="fas fa-expand"></i> Klik untuk perbesar</span>
+        
+        <div class="mySlides fade" onclick="openLightbox(this)">
+          <img src="/dusun1.jpg" alt="Foto Dusun 1" onerror="this.style.display='none'; this.parentNode.innerText='[ Kegiatan kerja bakti RT 7 ]'" />
+        </div>
+        <div class="mySlides fade" onclick="openLightbox(this)">
+          <img src="/dusun2.jpg" alt="Foto Dusun 2" onerror="this.style.display='none'; this.parentNode.innerText='[ Posyandu dusun Tampirwetan 2 ]'" />
+        </div>
+        <div class="mySlides fade" onclick="openLightbox(this)">
+          <video src="/dusun3.mp4" alt="Video Dusun 3" onerror="this.style.display='none'; this.parentNode.innerText='[ Keindahan alam Tampirwetan 2 ]'" />
+        </div>
+        <div class="mySlides fade" onclick="openLightbox(this)">
+          <img src="/dusun4.JPG" alt="Foto Dusun 4" onerror="this.style.display='none'; this.parentNode.innerText='[ Senam ]'" />
+        </div>
+        <div class="mySlides fade" onclick="openLightbox(this)">
+          <video src="/dusun5.MP4" alt="Video Dusun 5" onerror="this.style.display='none'; this.parentNode.innerText='[ Keindahan alam Tampirwetan 2 ]'" />
+        </div>
+
+        <div class="slideshow-dots">
+          <span class="dot" onclick="goToSlide(1)"></span>
+          <span class="dot" onclick="goToSlide(2)"></span>
+          <span class="dot" onclick="goToSlide(3)"></span>
+          <span class="dot" onclick="goToSlide(4)"></span>
+          <span class="dot" onclick="goToSlide(5)"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KONTEN BERANDA -->
+    <div class="container">
+      <div class="text-card reveal" style="margin-top: 50px;">
+        <p class="section-eyebrow eyebrow-violet">Sejarah</p>
+        <h2 id="sejarah">Kyai Sampir: Cikal Bakal Dusun Tampirwetan</h2>
+        <p>
+          Nama Dusun Tampirwetan dipercaya berasal dari sosok yang hingga kini dikenang warga secara turun-temurun, yaitu seorang musafir bernama Kyai Sampir. Dalam pengembaraannya dari arah Yogyakarta, beliau menyandang gelar Gondokusumo. Secara turun-temurun warga meyakini beliau sebagai salah satu penyebar agama Islam di wilayah ini. Perjalanan panjang sang musafir berakhir di tanah ini — beliau wafat dan dimakamkan di Tampirwetan 2, dan dari namanyalah dusun ini kemudian dikenal dengan sebutan Tampirwetan hingga sekarang. Hingga saat ini, satu-satunya jejak sejarah yang tersisa dari riwayat beliau adalah makamnya di pekuburan Jangkang, yang tetap dirawat baik oleh warga secara turun-temurun.
+        </p>
+      </div>
+
+      <div class="text-card reveal" style="margin-top: 40px;">
+        <p class="section-eyebrow eyebrow-teal">Potensi</p>
+        <h2 id="potensi">Potensi Dusun</h2>
+        <p class="grid-intro">Di balik rindangnya lereng Candimulyo, Dusun Tampirwetan 2 mengalirkan denyut kehidupan yang hangat, paduan harmonis antara kesuburan tanah, semangat kemandirian warga, dan keramahan tradisi desa yang selalu menyapa setiap pengunjung.</p>
+      </div>
+      <div class="potensi-grid">
+        
+        <!-- 1. Perekonomian & UMKM -->
+        <a href="/sentra-rasa" class="potensi-box reveal" style="text-decoration: none;">
+          <div class="icon-badge bg-violet"><i class="fas fa-store"></i></div>
+          <h4>Perekonomian & UMKM</h4>
+          <p>Dapur kreasi warga: Gula Jawa murni, Pothil, Tape, hingga Mebel Kayu. <em>Lihat Selengkapnya &rarr;</em></p>
+        </a>
+
+        <!-- 2. Pertanian & Peternakan -->
+        <a href="/pertanian-peternakan" class="potensi-box reveal" style="text-decoration: none;">
+          <div class="icon-badge bg-teal"><i class="fas fa-wheat-awn"></i></div>
+          <h4>Pertanian & Peternakan</h4>
+          <p>Ketahanan pangan lokal: Ladang singkong/padi subur serta peternakan kambing warga. <em>Lihat Selengkapnya &rarr;</em></p>
+        </a>
+
+        <!-- 3. Pemberdayaan & Sosial -->
+        <a href="/pemberdayaan-sosial" class="potensi-box reveal" style="text-decoration: none;">
+          <div class="icon-badge bg-magenta"><i class="fas fa-hands-holding-child"></i></div>
+          <h4>Pemberdayaan & Sosial</h4>
+          <p>Geliat masyarakat: Kegiatan PKK, pelayanan Posyandu, TPQ anak, dan Bank Sampah. <em>Lihat Selengkapnya &rarr;</em></p>
+        </a>
+
+        <!-- 4. Pariwisata & Swadaya -->
+        <a href="/pariwisata-swadaya" class="potensi-box reveal" style="text-decoration: none;">
+          <div class="icon-badge bg-amber"><i class="fas fa-bicycle"></i></div>
+          <h4>Pariwisata & Swadaya</h4>
+          <p>Jelajah sepeda ontel pedesaan serta aksi Kerja Bakti rutin (Lingkungan & KWT). <em>Lihat Selengkapnya &rarr;</em></p>
+        </a>
+
+      </div>
+
+      <!-- SECTION KEBUDAYAAN & TRADISI -->
+      <div class="text-card reveal" style="margin-top: 40px;">
+        <p class="section-eyebrow eyebrow-magenta">Budaya</p>
+        <h2 id="kebudayaan">Kebudayaan & Tradisi</h2>
+        <p class="grid-intro">Tradisi dan kesenian turun-temurun yang menjadi identitas warga Tampirwetan 2:</p>
+      </div>
+      <div class="potensi-grid">
+        <div class="potensi-box reveal">
+          <span class="badge-tag">🔥 Ikon Dusun</span>
+          <div class="icon-badge bg-magenta"><i class="fas fa-horse"></i></div>
+          <h4>Jathilan</h4>
+          <p>Pementasan tari kuda lumping khas dusun yang membakar semangat. Irama gamelan dan gerak dinamis para penari menjadi simbol dinamika serta kekayaan seni tradisi warga.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-violet"><i class="fas fa-calendar-days"></i></div>
+          <h4>Selapanan</h4>
+          <p>Ruang silaturahmi berkala setiap 35 hari sekali. Ajang berkumpul, bermusyawarah, dan mempererat tali rasa kekeluargaan antarwarga dusun tanpa sekat.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-amber"><i class="fas fa-bowl-rice"></i></div>
+          <h4>Bersih Desa</h4>
+          <p>Tradisi tahunan usai bulan Suro sebagai bentuk pembersihan diri dan lingkungan, diiringi arak-arakan tumpeng sebagai simbol rasa syukur atas limpahan berkah.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-orange"><i class="fas fa-moon"></i></div>
+          <h4>Sadranan</h4>
+          <p>Momen penuh keheningan dan kehangatan menjelang bulan suci Ramadan. Warga berkumpul mendoakan para leluhur sekaligus merawat memori sejarah dusun.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-teal"><i class="fas fa-hand-holding-heart"></i></div>
+          <h4>Sedekahan</h4>
+          <p>Tradisi berbagi makanan dan doa bersama yang digelar pada momentum kemerdekaan, memadukan rasa syukur atas alam dan semangat nasionalisme warga.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-violet"><i class="fas fa-seedling"></i></div>
+          <h4>Merti Dusun</h4>
+          <p>Pesta rakyat tiap bulan Agustus sebagai wujud syukur atas hasil panen. Arak-arakan hasil bumi menguatkan ikatan warga dengan tanah tempat mereka berpijak.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-violet"><i class="fas fa-handshake-angle"></i></div>
+          <h4>Gotong Royong</h4>
+          <p>Denyut nadi kebersamaan yang tak pernah padam. Warga bahu-membahu merawat kebersihan jalan, keasrian dusun, dan fasilitas bersama secara swadaya.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER LENGKAP -->
+    <footer class="footer" id="tentang-dusun">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Tampirwetan II</h3>
+          <h4>Warta Dusun & Karang Taruna</h4>
+          <p>Dapatkan cerita inspiratif, pembaharuan produk UMKM, dan kabar berkala langsung dari pemuda Karang Taruna Dusun Tampirwetan 2.</p>
+          <div class="footer-follow">
+            <span>Follow Us</span>
+            <div class="footer-follow-icons">
+              <a href="https://www.instagram.com/karangtaruna_tampirwetan2?igsh=MXVveWY3MnZhbGJsdw==" target="_blank" rel="noopener" aria-label="Instagram Karang Taruna"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.tiktok.com/@kt_tampirwetan2?_r=1&_t=ZS-98IQo1biFZE" target="_blank" rel="noopener" aria-label="TikTok Karang Taruna"><i class="fab fa-tiktok"></i></a>
+              <a href="https://wa.me/6285701511074" target="_blank" rel="noopener" aria-label="WhatsApp Contact Person"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Tentang Kami</h4>
+          <ul class="footer-links">
+            <li><a href="#sejarah">Profil Dusun</a></li>
+            <li><a href="https://wa.me/6285701511074" target="_blank" rel="noopener">Contact Person</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Bantuan Hubungan</h4>
+          <ul class="footer-links">
+            <li><a href="/kebijakan">Kebijakan Warga</a></li>
+            <li><a href="/syarat-ketentuan">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Jelajahi Magelang</h4>
+          <ul class="footer-links">
+            <li><a href="/edu-singkong">Mainkan Game Edukasi</a></li>
+            <li><a href="/sentra-rasa">Kedai & Oleh-Oleh</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 KREASI DIGITAL TAMPIRWETAN 2. ALL RIGHTS RESERVED.</div>
+    </footer>
+
+    <!-- TOMBOL WHATSAPP MENGAMBANG -->
+    <a class="fab-whatsapp" href="https://wa.me/6285701511074" target="_blank" rel="noopener" aria-label="Hubungi Contact Person Galang">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- LIGHTBOX GALERI -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
+      <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+
+    <!-- ENGINE JAVASCRIPT -->
+    <script is:inline>
+      /* 1. NAVIGASI DROPDOWN & SCROLL NAVBAR */
+      function toggleDropdown(event, btn) {
+        event.preventDefault();
+        event.stopPropagation();
+        const item = btn.closest('.nav-item');
+        const alreadyOpen = item.classList.contains('open');
+        document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+        if (!alreadyOpen) item.classList.add('open');
+      }
+      
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+      });
+
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 40) navbar.classList.add('scrolled');
+          else navbar.classList.remove('scrolled');
+          document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+        }, { passive: true });
+      }
+
+      /* 2. EFEK TILT 3D PADA KARTU POTENSI & TRADISI */
+      document.querySelectorAll('.potensi-box').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -6;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+        });
+        card.style.transition = 'transform 0.15s ease';
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+
+      /* 3. ANIMASI REVEAL SAAT DI-SCROLL */
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* 4. LIGHTBOX GALERI FOTO & VIDEO */
+      function openLightbox(el) {
+        const media = el.querySelector('img, video');
+        if (!media || media.style.display === 'none') return;
+        const clone = media.cloneNode(true);
+        clone.removeAttribute('onerror');
+        if (clone.tagName === 'VIDEO') { clone.controls = true; clone.autoplay = true; }
+        const content = document.getElementById('lightboxContent');
+        if (content) {
+          content.innerHTML = '';
+          content.appendChild(clone);
+          document.getElementById('lightbox').classList.add('open');
+        }
+      }
+      
+      function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        const content = document.getElementById('lightboxContent');
+        if (lightbox) lightbox.classList.remove('open');
+        if (content) content.innerHTML = '';
+      }
+      
+      const lightboxEl = document.getElementById('lightbox');
+      if (lightboxEl) {
+        lightboxEl.addEventListener('click', (e) => {
+          if (e.target.id === 'lightbox') closeLightbox();
+        });
+      }
+
+      /* 5. SLIDESHOW OTOMATIS & SWIPE HP */
+      let slideIndex = 1;
+      let slideTimer = null;
+
+      showSlides(slideIndex);
+      startAutoPlay();
+
+      function changeSlide(n) {
+        showSlides(slideIndex += n);
+        resetAutoPlay();
+      }
+
+      function goToSlide(n) {
+        showSlides(slideIndex = n);
+        resetAutoPlay();
+      }
+
+      function showSlides(n) {
+        let i;
+        let slides = document.getElementsByClassName("mySlides");
+        let dots = document.getElementsByClassName("dot");
+        
+        if (!slides || slides.length === 0) return;
+        
+        if (n > slides.length) { slideIndex = 1; }
+        if (n < 1) { slideIndex = slides.length; }
+
+        for (i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+        for (i = 0; i < dots.length; i++) {
+          dots[i].className = dots[i].className.replace(" active", "");
+        }
+
+        slides[slideIndex - 1].style.display = "block";
+        if (dots[slideIndex - 1]) {
+          dots[slideIndex - 1].className += " active";
+        }
+      }
+
+      function startAutoPlay() {
+        slideTimer = setInterval(() => {
+          slideIndex++;
+          showSlides(slideIndex);
+        }, 4500);
+      }
+
+      function resetAutoPlay() {
+        clearInterval(slideTimer);
+        startAutoPlay();
+      }
+
+      const frame = document.getElementById('slideshowFrame');
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      if (frame) {
+        frame.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        frame.addEventListener('touchend', (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          if (touchEndX < touchStartX - 40) changeSlide(1);
+          if (touchEndX > touchStartX + 40) changeSlide(-1);
+        }, { passive: true });
+      }
+
+      /* 6. EFEK INTERAKTIF BEDA TEMA & SUARA AUDIO */
+
+      // A. Generator Suara Sintetis (Web Audio API - Tanpa file audio eksternal)
+      let audioCtx = null;
+
+      function playSoundEffect(type) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'jathilan') {
+          // Suara Gema Gong / Kendang
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.8);
+          
+          gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.8);
+        } else {
+          // Suara Pop / Chime Renyah
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.25);
+
+          gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        }
+      }
+
+      // B. Handler Klik Kartu dengan Efek Khusus
+      document.querySelectorAll('.potensi-box').forEach((box) => {
+        box.addEventListener('click', function(e) {
+          const title = this.querySelector('h4')?.innerText.toLowerCase() || '';
+          const iconBadge = this.querySelector('.icon-badge');
+          const rect = this.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+
+          // 1. Animasi Membal Ikon
+          if (iconBadge) {
+            iconBadge.classList.remove('pop-bounce');
+            void iconBadge.offsetWidth;
+            iconBadge.classList.add('pop-bounce');
+          }
+
+          // 2. Cek Jenis Kartu & Jalankan Efek Visual + Suara
+          if (title.includes('jathilan')) {
+            playSoundEffect('jathilan');
+            createJathilanShadow(centerX, centerY);
+          } else {
+            playSoundEffect('default');
+            createThemeBurst(centerX, centerY, title);
+          }
+        });
+      });
+
+      // C. Efek Visual Bayangan Jathilan (Shadow Silhouette & Fire Burst)
+      function createJathilanShadow(x, y) {
+        // Buat bayangan siluet melayang
+        const shadow = document.createElement('div');
+        shadow.className = 'jathilan-shadow-effect';
+        shadow.innerHTML = `<i class="fas fa-horse"></i>`;
+        shadow.style.left = `${x}px`;
+        shadow.style.top = `${y}px`;
+        document.body.appendChild(shadow);
+
+        // Buat ledakan percikan bara api
+        for (let i = 0; i < 8; i++) {
+          const spark = document.createElement('div');
+          spark.className = 'spark-particle';
+          const angle = (i / 8) * Math.PI * 2;
+          const distance = 80 + Math.random() * 40;
+          spark.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+          spark.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+          spark.style.left = `${x}px`;
+          spark.style.top = `${y}px`;
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 800);
+        }
+
+        setTimeout(() => shadow.remove(), 1000);
+      }
+
+      // D. Efek Visual Partikel Kartu Lainnya
+      function createThemeBurst(x, y, title) {
+        let iconClass = 'fa-sparkles';
+        let color = '#FFC93C';
+
+        if (title.includes('umkm') || title.includes('ekonomi')) {
+          iconClass = 'fa-coins'; color = '#FFC93C';
+        } else if (title.includes('tani') || title.includes('merti') || title.includes('pertanian')) {
+          iconClass = 'fa-seedling'; color = '#2DD4BF';
+        } else if (title.includes('sadranan') || title.includes('bulan')) {
+          iconClass = 'fa-moon'; color = '#FF7849';
+        } else if (title.includes('sosial') || title.includes('gotong') || title.includes('pemberdayaan')) {
+          iconClass = 'fa-heart'; color = '#FF4F9A';
+        }
+
+        for (let i = 0; i < 6; i++) {
+          const p = document.createElement('div');
+          p.className = 'theme-particle';
+          p.innerHTML = `<i class="fas ${iconClass}"></i>`;
+          p.style.color = color;
+          
+          const vx = (Math.random() - 0.5) * 160;
+          const vy = -80 - Math.random() * 80;
+          
+          p.style.setProperty('--vx', `${vx}px`);
+          p.style.setProperty('--vy', `${vy}px`);
+          p.style.left = `${x}px`;
+          p.style.top = `${y}px`;
+
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 900);
+        }
+      }
+    </script>
+  </body>
+</html>
