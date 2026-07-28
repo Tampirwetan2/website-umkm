@@ -123,16 +123,22 @@
         margin: 0 0 10px 0;
       }
       .header-card h1 {
-        font-family: 'Unbounded', sans-serif;
-        font-size: 2.2rem;
-        font-weight: 800;
-        color: #fff;
-        margin: 0 0 14px 0;
-        background: linear-gradient(90deg, #FFFFFF, var(--color-teal));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
+      font-family: 'Unbounded', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 0 0 14px 0;
+      
+      /* Panggil Gradient */
+      background: linear-gradient(90deg, #FFFFFF, var(--color-teal));
+      
+      /* Potong background sesuai bentuk teks */
+      -webkit-background-clip: text;
+      background-clip: text;
+      
+      /* Jadikan warna isi teks transparan agar gradient-nya kelihatan */
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
       .header-card p {
         color: var(--color-muted);
         margin: 0;
