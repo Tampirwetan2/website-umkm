@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#120E1A" />
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#120E1A">
     <title>Jelajah Tampirwetan 2 - Sejarah, Alam & Budaya Magelang</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,30 +26,33 @@
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
-      
-      /* PERBAIKAN PADA BODY: Memberikan fallback solid background & penanganan mobile gradient */
+      /* PERBAIKAN PADA BODY */
       body {
         font-family: 'Plus Jakarta Sans', sans-serif;
         margin: 0; 
         padding: 0; 
         color: var(--color-ink);
-        background-color: #120E1A !important; /* Latar dasar pasti gelap jika gradient gagal */
-        background-image:
-          radial-gradient(circle at 12% 18%, rgba(255,79,154,0.30), transparent 45%),
-          radial-gradient(circle at 88% 12%, rgba(255,201,60,0.25), transparent 45%),
-          radial-gradient(circle at 78% 78%, rgba(45,212,191,0.25), transparent 48%),
-          radial-gradient(circle at 18% 85%, rgba(139,92,246,0.30), transparent 48%);
+        
+        /* 1. Berikan warna latar belakang solid wajib sebagai cadangan utama */
+        background-color: #120E1A !important; 
+        
+        /* 2. Gunakan gradient yang aman untuk mobile */
+        background-image: 
+          radial-gradient(circle at 12% 18%, rgba(255,79,154,0.25), transparent 45%),
+          radial-gradient(circle at 88% 12%, rgba(255,201,60,0.20), transparent 45%),
+          radial-gradient(circle at 78% 78%, rgba(45,212,191,0.20), transparent 48%),
+          radial-gradient(circle at 18% 85%, rgba(139,92,246,0.25), transparent 48%);
+        
         background-repeat: no-repeat;
         min-height: 100vh;
       }
-
-      /* Hanya aktifkan background fixed pada layar komputer/desktop */
+      
+      /* Hindari background-attachment: fixed di perangkat layar kecil/mobile */
       @media (min-width: 769px) {
         body {
           background-attachment: fixed;
         }
       }
-
       .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
 
       .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -90,9 +93,10 @@
       .dropdown-menu a:hover { background: rgba(255,255,255,0.06); color: var(--color-magenta) !important; }
 
       /* ===== HERO ===== */
+     /* PERBAIKAN PADA HERO SECTION */
       .hero { 
         position: relative; 
-        background-color: #120E1A; /* Fallback solid color */
+        background-color: #120E1A; /* Latar cadangan jika gambar pecah */
         background-image: linear-gradient(160deg, rgba(18,14,26,0.85), rgba(80,20,55,0.75)), url('/Design_header.png'); 
         background-size: cover; 
         background-position: center; 
@@ -280,7 +284,7 @@
       .text-card p { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; line-height: 1.9; color: var(--color-muted); text-align: justify; margin: 0; }
       .grid-intro { text-align: center !important; margin-bottom: 0 !important; }
 
-      /* GRID POTENSI & TRADISI */
+      /* GRID POTENSI & TRADISI (SISTEM RATA & SEJAJAR) */
       .potensi-grid { 
         display: grid; 
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
@@ -336,7 +340,7 @@
       .potensi-box:hover::before { opacity: 0.55; }
       .potensi-box > * { position: relative; z-index: 1; }
 
-      /* BADGE IKON DUSUN */
+      /* BADGE IKON DUSUN (POSISI PRESISI DI POJOK KANAN ATAS) */
       .badge-tag { 
         position: absolute; 
         top: 12px; 
@@ -370,6 +374,77 @@
       }
 
       .potensi-box:hover .icon-badge { transform: scale(1.1) rotate(-6deg); }
+
+      /* Animasi Pop-Bounce saat diklik */
+      .pop-bounce {
+        animation: popBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      @keyframes popBounce {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.35) rotate(12deg); }
+        70% { transform: scale(0.9) rotate(-6deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+
+      /* ===== EFEK SILUET JATHILAN & PARTIKEL ===== */
+      .jathilan-shadow-effect {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        font-size: 5rem;
+        color: rgba(255, 79, 154, 0.85);
+        filter: drop-shadow(0 0 25px rgba(255, 79, 154, 1)) blur(1px);
+        animation: shadowRise 1s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+      }
+
+      @keyframes shadowRise {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+        }
+        50% {
+          opacity: 0.9;
+          transform: translate(-50%, -120px) scale(1.6) rotate(10deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -180px) scale(2) rotate(20deg);
+        }
+      }
+
+      /* Percikan Bara Api Jathilan */
+      .spark-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        width: 8px;
+        height: 8px;
+        background: #FFC93C;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #FF4F9A, 0 0 20px #FFC93C;
+        animation: sparkOut 0.8s ease-out forwards;
+      }
+
+      @keyframes sparkOut {
+        0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2); }
+      }
+
+      /* Partikel Ikon Tematik Lainnya */
+      .theme-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        font-size: 1.5rem;
+        animation: themeFloat 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+      }
+
+      @keyframes themeFloat {
+        0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--vx)), calc(-50% + var(--vy))) scale(1.4) rotate(180deg); }
+      }
 
       .bg-violet { background: linear-gradient(135deg, #A78BFA, var(--color-violet)); box-shadow: 0 8px 18px rgba(139,92,246,0.35); }
       .bg-magenta { background: linear-gradient(135deg, #FF8AC0, var(--color-magenta)); box-shadow: 0 8px 18px rgba(255,79,154,0.35); }
@@ -528,7 +603,7 @@
         <p class="section-eyebrow eyebrow-violet">Sejarah</p>
         <h2 id="sejarah">Kyai Sampir: Cikal Bakal Dusun Tampirwetan</h2>
         <p>
-          Nama desa ini konon berasal dari nama seorang ulama atau pemuka agama bernama Kyai Sampir. Beliau diyakini oleh masyarakat setempat sebagai tokoh cikal bakal (babad alas) sekaligus penyebar agama Islam pertama di wilayah tersebut. Seiring berjalannya waktu dan pergeseran pelafalan dalam bahasa Jawa, nama "Sampir" berubah menjadi Tampir. Karena letak wilayahnya yang terbagi, area di bagian timur dinamakan Tampirwetan (wetan berarti timur dalam bahasa Jawa), sedangkan area di bagian barat dikenal sebagai Tampirkulon. Hingga saat ini, satu-satunya jejak sejarah yang tersisa dari riwayat beliau adalah makamnya di pekuburan Jangkang, yang tetap dirawat baik oleh warga secara turun-temurun.
+          Nama Dusun Tampirwetan dipercaya berasal dari sosok yang hingga kini dikenang warga secara turun-temurun, yaitu seorang musafir bernama Kyai Sampir. Dalam pengembaraannya dari arah Yogyakarta, beliau menyandang gelar Gondokusumo. Secara turun-temurun warga meyakini beliau sebagai salah satu penyebar agama Islam di wilayah ini. Perjalanan panjang sang musafir berakhir di tanah ini — beliau wafat dan dimakamkan di Tampirwetan 2, dan dari namanyalah dusun ini kemudian dikenal dengan sebutan Tampirwetan hingga sekarang. Hingga saat ini, satu-satunya jejak sejarah yang tersisa dari riwayat beliau adalah makamnya di pekuburan Jangkang, yang tetap dirawat baik oleh warga secara turun-temurun.
         </p>
       </div>
 
@@ -537,8 +612,8 @@
         <h2 id="potensi">Potensi Dusun</h2>
         <p class="grid-intro">Di balik rindangnya lereng Candimulyo, Dusun Tampirwetan 2 mengalirkan denyut kehidupan yang hangat, paduan harmonis antara kesuburan tanah, semangat kemandirian warga, dan keramahan tradisi desa yang selalu menyapa setiap pengunjung.</p>
       </div>
-      
       <div class="potensi-grid">
+        
         <!-- 1. Perekonomian & UMKM -->
         <a href="/sentra-rasa" class="potensi-box reveal" style="text-decoration: none;">
           <div class="icon-badge bg-violet"><i class="fas fa-store"></i></div>
@@ -564,48 +639,386 @@
         <a href="/pariwisata-swadaya" class="potensi-box reveal" style="text-decoration: none;">
           <div class="icon-badge bg-amber"><i class="fas fa-bicycle"></i></div>
           <h4>Pariwisata & Swadaya</h4>
-          <p>Jelajah sepeda ontel pedesaan serta aksi Kerja Bakti rutin Lingkungan. <em>Lihat Selengkapnya &rarr;</em></p>
+          <p>Jelajah sepeda ontel pedesaan serta aksi Kerja Bakti rutin (Lingkungan & KWT). <em>Lihat Selengkapnya &rarr;</em></p>
         </a>
+
+      </div>
+
+      <!-- SECTION KEBUDAYAAN & TRADISI -->
+      <div class="text-card reveal" style="margin-top: 40px;">
+        <p class="section-eyebrow eyebrow-magenta">Budaya</p>
+        <h2 id="kebudayaan">Kebudayaan & Tradisi</h2>
+        <p class="grid-intro">Tradisi dan kesenian turun-temurun yang menjadi identitas warga Tampirwetan 2:</p>
+      </div>
+      <div class="potensi-grid">
+        <div class="potensi-box reveal">
+          <span class="badge-tag">🔥 Ikon Dusun</span>
+          <div class="icon-badge bg-magenta"><i class="fas fa-horse"></i></div>
+          <h4>Jathilan</h4>
+          <p>Pementasan tari kuda lumping khas dusun yang membakar semangat. Irama gamelan dan gerak dinamis para penari menjadi simbol dinamika serta kekayaan seni tradisi warga.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-violet"><i class="fas fa-calendar-days"></i></div>
+          <h4>Selapanan</h4>
+          <p>Ruang silaturahmi berkala setiap 35 hari sekali. Ajang berkumpul, bermusyawarah, dan mempererat tali rasa kekeluargaan antarwarga dusun tanpa sekat.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-amber"><i class="fas fa-bowl-rice"></i></div>
+          <h4>Bersih Desa</h4>
+          <p>Tradisi tahunan usai bulan Suro sebagai bentuk pembersihan diri dan lingkungan, diiringi arak-arakan tumpeng sebagai simbol rasa syukur atas limpahan berkah.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-orange"><i class="fas fa-moon"></i></div>
+          <h4>Sadranan</h4>
+          <p>Momen penuh keheningan dan kehangatan menjelang bulan suci Ramadan. Warga berkumpul mendoakan para leluhur sekaligus merawat memori sejarah dusun.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-teal"><i class="fas fa-hand-holding-heart"></i></div>
+          <h4>Sedekahan</h4>
+          <p>Tradisi berbagi makanan dan doa bersama yang digelar pada momentum kemerdekaan, memadukan rasa syukur atas alam dan semangat nasionalisme warga.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-violet"><i class="fas fa-seedling"></i></div>
+          <h4>Merti Dusun</h4>
+          <p>Pesta rakyat tiap bulan Agustus sebagai wujud syukur atas hasil panen. Arak-arakan hasil bumi menguatkan ikatan warga dengan tanah tempat mereka berpijak.</p>
+        </div>
+        <div class="potensi-box reveal">
+          <div class="icon-badge bg-violet"><i class="fas fa-handshake-angle"></i></div>
+          <h4>Gotong Royong</h4>
+          <p>Denyut nadi kebersamaan yang tak pernah padam. Warga bahu-membahu merawat kebersihan jalan, keasrian dusun, dan fasilitas bersama secara swadaya.</p>
+        </div>
       </div>
     </div>
 
-    <!-- FOOTER -->
+    <!-- FOOTER LENGKAP -->
     <footer class="footer" id="tentang-dusun">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h3>Tampirwetan 2</h3>
-          <p>Dusun mandiri, berbudaya, dan berdaya saing di wilayah Kecamatan Candimulyo, Kabupaten Magelang, Jawa Tengah.</p>
+          <h3>Tampirwetan II</h3>
+          <h4>Warta Dusun & Karang Taruna</h4>
+          <p>Dapatkan cerita inspiratif, pembaharuan produk UMKM, dan kabar berkala langsung dari pemuda Karang Taruna Dusun Tampirwetan 2.</p>
+          <div class="footer-follow">
+            <span>Follow Us</span>
+            <div class="footer-follow-icons">
+              <a href="https://www.instagram.com/karangtaruna_tampirwetan2?igsh=MXVveWY3MnZhbGJsdw==" target="_blank" rel="noopener" aria-label="Instagram Karang Taruna"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.tiktok.com/@kt_tampirwetan2?_r=1&_t=ZS-98IQo1biFZE" target="_blank" rel="noopener" aria-label="TikTok Karang Taruna"><i class="fab fa-tiktok"></i></a>
+              <a href="https://wa.me/6285701511074" target="_blank" rel="noopener" aria-label="WhatsApp Contact Person"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
         </div>
         <div class="footer-column">
-          <h4>Navigasi</h4>
+          <h4>Tentang Kami</h4>
           <ul class="footer-links">
-            <li><a href="#sejarah">Sejarah</a></li>
-            <li><a href="#potensi">Potensi</a></li>
-            <li><a href="/sentra-rasa">Sentra Rasa</a></li>
+            <li><a href="#sejarah">Profil Dusun</a></li>
+            <li><a href="https://wa.me/6285701511074" target="_blank" rel="noopener">Contact Person</a></li>
           </ul>
         </div>
         <div class="footer-column">
-          <h4>Potensi Desa</h4>
+          <h4>Bantuan Hubungan</h4>
           <ul class="footer-links">
-            <li><a href="/sentra-rasa">UMKM & Olahan</a></li>
-            <li><a href="/pertanian-peternakan">Pertanian</a></li>
-            <li><a href="/pemberdayaan-sosial">Posyandu & PKK</a></li>
+            <li><a href="/kebijakan">Kebijakan Warga</a></li>
+            <li><a href="/syarat-ketentuan">Syarat & Ketentuan</a></li>
           </ul>
         </div>
         <div class="footer-column">
-          <h4>Kontak & Lokasi</h4>
-          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.75);">Candimulyo, Kab. Magelang, Jawa Tengah 56191</p>
+          <h4>Jelajahi Magelang</h4>
+          <ul class="footer-links">
+            <li><a href="/edu-singkong">Mainkan Game Edukasi</a></li>
+            <li><a href="/sentra-rasa">Kedai & Oleh-Oleh</a></li>
+          </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        &copy; 2026 Jelajah Tampirwetan 2. All rights reserved.
-      </div>
+      <div class="footer-bottom">&copy; 2026 KREASI DIGITAL TAMPIRWETAN 2. ALL RIGHTS RESERVED.</div>
     </footer>
 
-    <!-- FAB WHATSAPP -->
-    <a href="https://wa.me/" class="fab-whatsapp" target="_blank" aria-label="Hubungi via WhatsApp">
+    <!-- TOMBOL WHATSAPP MENGAMBANG -->
+    <a class="fab-whatsapp" href="https://wa.me/6285701511074" target="_blank" rel="noopener" aria-label="Hubungi Contact Person Galang">
       <i class="fab fa-whatsapp"></i>
     </a>
 
+    <!-- LIGHTBOX GALERI -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
+      <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+
+    <!-- ENGINE JAVASCRIPT -->
+    <script is:inline>
+      /* 1. NAVIGASI DROPDOWN & SCROLL NAVBAR */
+      function toggleDropdown(event, btn) {
+        event.preventDefault();
+        event.stopPropagation();
+        const item = btn.closest('.nav-item');
+        const alreadyOpen = item.classList.contains('open');
+        document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+        if (!alreadyOpen) item.classList.add('open');
+      }
+      
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+      });
+
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 40) navbar.classList.add('scrolled');
+          else navbar.classList.remove('scrolled');
+          document.querySelectorAll('.nav-item.open').forEach((el) => el.classList.remove('open'));
+        }, { passive: true });
+      }
+
+      /* 2. EFEK TILT 3D PADA KARTU POTENSI & TRADISI */
+      document.querySelectorAll('.potensi-box').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -6;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+        });
+        card.style.transition = 'transform 0.15s ease';
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+
+      /* 3. ANIMASI REVEAL SAAT DI-SCROLL */
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* 4. LIGHTBOX GALERI FOTO & VIDEO */
+      function openLightbox(el) {
+        const media = el.querySelector('img, video');
+        if (!media || media.style.display === 'none') return;
+        const clone = media.cloneNode(true);
+        clone.removeAttribute('onerror');
+        if (clone.tagName === 'VIDEO') { clone.controls = true; clone.autoplay = true; }
+        const content = document.getElementById('lightboxContent');
+        if (content) {
+          content.innerHTML = '';
+          content.appendChild(clone);
+          document.getElementById('lightbox').classList.add('open');
+        }
+      }
+      
+      function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        const content = document.getElementById('lightboxContent');
+        if (lightbox) lightbox.classList.remove('open');
+        if (content) content.innerHTML = '';
+      }
+      
+      const lightboxEl = document.getElementById('lightbox');
+      if (lightboxEl) {
+        lightboxEl.addEventListener('click', (e) => {
+          if (e.target.id === 'lightbox') closeLightbox();
+        });
+      }
+
+      /* 5. SLIDESHOW OTOMATIS & SWIPE HP */
+      let slideIndex = 1;
+      let slideTimer = null;
+
+      showSlides(slideIndex);
+      startAutoPlay();
+
+      function changeSlide(n) {
+        showSlides(slideIndex += n);
+        resetAutoPlay();
+      }
+
+      function goToSlide(n) {
+        showSlides(slideIndex = n);
+        resetAutoPlay();
+      }
+
+      function showSlides(n) {
+        let i;
+        let slides = document.getElementsByClassName("mySlides");
+        let dots = document.getElementsByClassName("dot");
+        
+        if (!slides || slides.length === 0) return;
+        
+        if (n > slides.length) { slideIndex = 1; }
+        if (n < 1) { slideIndex = slides.length; }
+
+        for (i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+        for (i = 0; i < dots.length; i++) {
+          dots[i].className = dots[i].className.replace(" active", "");
+        }
+
+        slides[slideIndex - 1].style.display = "block";
+        if (dots[slideIndex - 1]) {
+          dots[slideIndex - 1].className += " active";
+        }
+      }
+
+      function startAutoPlay() {
+        slideTimer = setInterval(() => {
+          slideIndex++;
+          showSlides(slideIndex);
+        }, 4500);
+      }
+
+      function resetAutoPlay() {
+        clearInterval(slideTimer);
+        startAutoPlay();
+      }
+
+      const frame = document.getElementById('slideshowFrame');
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      if (frame) {
+        frame.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        frame.addEventListener('touchend', (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          if (touchEndX < touchStartX - 40) changeSlide(1);
+          if (touchEndX > touchStartX + 40) changeSlide(-1);
+        }, { passive: true });
+      }
+
+      /* 6. EFEK INTERAKTIF BEDA TEMA & SUARA AUDIO */
+
+      // A. Generator Suara Sintetis (Web Audio API - Tanpa file audio eksternal)
+      let audioCtx = null;
+
+      function playSoundEffect(type) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'jathilan') {
+          // Suara Gema Gong / Kendang
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.8);
+          
+          gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.8);
+        } else {
+          // Suara Pop / Chime Renyah
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.25);
+
+          gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        }
+      }
+
+      // B. Handler Klik Kartu dengan Efek Khusus
+      document.querySelectorAll('.potensi-box').forEach((box) => {
+        box.addEventListener('click', function(e) {
+          const title = this.querySelector('h4')?.innerText.toLowerCase() || '';
+          const iconBadge = this.querySelector('.icon-badge');
+          const rect = this.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+
+          // 1. Animasi Membal Ikon
+          if (iconBadge) {
+            iconBadge.classList.remove('pop-bounce');
+            void iconBadge.offsetWidth;
+            iconBadge.classList.add('pop-bounce');
+          }
+
+          // 2. Cek Jenis Kartu & Jalankan Efek Visual + Suara
+          if (title.includes('jathilan')) {
+            playSoundEffect('jathilan');
+            createJathilanShadow(centerX, centerY);
+          } else {
+            playSoundEffect('default');
+            createThemeBurst(centerX, centerY, title);
+          }
+        });
+      });
+
+      // C. Efek Visual Bayangan Jathilan (Shadow Silhouette & Fire Burst)
+      function createJathilanShadow(x, y) {
+        // Buat bayangan siluet melayang
+        const shadow = document.createElement('div');
+        shadow.className = 'jathilan-shadow-effect';
+        shadow.innerHTML = `<i class="fas fa-horse"></i>`;
+        shadow.style.left = `${x}px`;
+        shadow.style.top = `${y}px`;
+        document.body.appendChild(shadow);
+
+        // Buat ledakan percikan bara api
+        for (let i = 0; i < 8; i++) {
+          const spark = document.createElement('div');
+          spark.className = 'spark-particle';
+          const angle = (i / 8) * Math.PI * 2;
+          const distance = 80 + Math.random() * 40;
+          spark.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+          spark.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+          spark.style.left = `${x}px`;
+          spark.style.top = `${y}px`;
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 800);
+        }
+
+        setTimeout(() => shadow.remove(), 1000);
+      }
+
+      // D. Efek Visual Partikel Kartu Lainnya
+      function createThemeBurst(x, y, title) {
+        let iconClass = 'fa-sparkles';
+        let color = '#FFC93C';
+
+        if (title.includes('umkm') || title.includes('ekonomi')) {
+          iconClass = 'fa-coins'; color = '#FFC93C';
+        } else if (title.includes('tani') || title.includes('merti') || title.includes('pertanian')) {
+          iconClass = 'fa-seedling'; color = '#2DD4BF';
+        } else if (title.includes('sadranan') || title.includes('bulan')) {
+          iconClass = 'fa-moon'; color = '#FF7849';
+        } else if (title.includes('sosial') || title.includes('gotong') || title.includes('pemberdayaan')) {
+          iconClass = 'fa-heart'; color = '#FF4F9A';
+        }
+
+        for (let i = 0; i < 6; i++) {
+          const p = document.createElement('div');
+          p.className = 'theme-particle';
+          p.innerHTML = `<i class="fas ${iconClass}"></i>`;
+          p.style.color = color;
+          
+          const vx = (Math.random() - 0.5) * 160;
+          const vy = -80 - Math.random() * 80;
+          
+          p.style.setProperty('--vx', `${vx}px`);
+          p.style.setProperty('--vy', `${vy}px`);
+          p.style.left = `${x}px`;
+          p.style.top = `${y}px`;
+
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 900);
+        }
+      }
+    </script>
   </body>
 </html>
