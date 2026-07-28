@@ -6,6 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark">
     <title>Pemberdayaan & Sosial - Tampirwetan 2</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,13 +28,29 @@
       html { scroll-behavior: smooth; }
       body {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        margin: 0; padding: 0; color: var(--color-ink);
-        background:
+        margin: 0; 
+        padding: 0; 
+        color: var(--color-ink);
+        
+        /* 1. Berikan warna latar belakang solid wajib sebagai cadangan utama */
+        background-color: #120E1A !important; 
+        
+        /* 2. Gunakan gradient yang aman untuk mobile */
+        background-image: 
           radial-gradient(circle at 12% 18%, rgba(255,79,154,0.25), transparent 45%),
-          radial-gradient(circle at 88% 82%, rgba(139,92,246,0.25), transparent 45%),
-          var(--color-bg);
-        background-attachment: fixed;
+          radial-gradient(circle at 88% 12%, rgba(255,201,60,0.20), transparent 45%),
+          radial-gradient(circle at 78% 78%, rgba(45,212,191,0.20), transparent 48%),
+          radial-gradient(circle at 18% 85%, rgba(139,92,246,0.25), transparent 48%);
+        
+        background-repeat: no-repeat;
         min-height: 100vh;
+      }
+      
+      /* Hindari background-attachment: fixed di perangkat layar kecil/mobile */
+      @media (min-width: 769px) {
+        body {
+          background-attachment: fixed;
+        }
       }
       .container { max-width: 900px; margin: 0 auto; padding: 120px 20px 50px 20px; }
 
@@ -104,15 +122,21 @@
         font-size: 0.78rem;
         margin: 0 0 10px 0;
       }
-      .header-card h1 {
+     .header-card h1 {
         font-family: 'Unbounded', sans-serif;
         font-size: 2.2rem;
         font-weight: 800;
-        color: #fff;
         margin: 0 0 14px 0;
-        background: linear-gradient(90deg, #FFFFFF, var(--color-magenta));
+        
+        /* Panggil Gradient */
+        background: linear-gradient(90deg, #FFFFFF, var(--color-teal));
+        
+        /* Potong background sesuai bentuk teks */
         -webkit-background-clip: text;
         background-clip: text;
+        
+        /* Jadikan warna isi teks transparan agar gradient-nya kelihatan */
+        -webkit-text-fill-color: transparent;
         color: transparent;
       }
       .header-card p {
